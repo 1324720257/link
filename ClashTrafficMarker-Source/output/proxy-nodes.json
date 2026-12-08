@@ -1,0 +1,2178 @@
+{
+  "ScanTime": "2026-12-08T10:49:32.0407293+08:00",
+  "ConfigFiles": [
+    "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LM8Hf1pKX7MH.yaml",
+    "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+    "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+    "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+    "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+    "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+    "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+    "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RNXha6mpaFjg.yaml"
+  ],
+  "Nodes": [
+    {
+      "Name": "4Jadi-9641a6b115",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "47.254.149.216",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "975d80a3259b886186489d25",
+      "Enabled": true
+    },
+    {
+      "Name": "IT_15|245KB/s|B007-260618",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "202.50.253.54",
+      "Port": 19999,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "574e2040a0bd7d40555af079",
+      "Enabled": true
+    },
+    {
+      "Name": "IT_17|1.2MB/s|C001-260618",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "202.50.253.90",
+      "Port": 19999,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "49662405df59048702e88ec5",
+      "Enabled": true
+    },
+    {
+      "Name": "IT_37|2.3MB/s|B007-260618",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "202.50.253.18",
+      "Port": 19999,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "5eb34de677845102225f45c4",
+      "Enabled": true
+    },
+    {
+      "Name": "IT_39|1.2MB/s|A004-260618",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "202.50.253.81",
+      "Port": 19999,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "fb9fe59b69514e88b40c9334",
+      "Enabled": true
+    },
+    {
+      "Name": "shadowsocks-1875023007",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "202.50.253.45",
+      "Port": 19999,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "7a39ac2663362953e7979252",
+      "Enabled": true
+    },
+    {
+      "Name": "shadowsocks-1875023009",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "202.50.253.27",
+      "Port": 19999,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "0758bb5afc7c6ff9164d6eb3",
+      "Enabled": true
+    },
+    {
+      "Name": "shadowsocks-1875023019",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "202.50.253.63",
+      "Port": 19999,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "02dbac6de62c68c9fbdbceb1",
+      "Enabled": true
+    },
+    {
+      "Name": "shadowsocks-1875023031",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "202.50.253.99",
+      "Port": 19999,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "d4280ecbaad11d66c735a09e",
+      "Enabled": true
+    },
+    {
+      "Name": "shadowsocks-1875023048",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "202.50.253.72",
+      "Port": 19999,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "154159d8e48177d7b2b67e04",
+      "Enabled": true
+    },
+    {
+      "Name": "shadowsocks-1875023050",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "202.50.253.36",
+      "Port": 19999,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "1d7594148a985a2d386190e9",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u5370\u5EA6|\u7816\u7EBF1|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-bgp.tunnel.dlidli.de",
+      "Port": 23450,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "848a93304acd108b691275ae",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u5370\u5EA6|\u7816\u7EBF2|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-ct.iepl.dlidli.de",
+      "Port": 33450,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "42d1ce27dce752df6446aa2e",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u53F0\u6E7E|\u5BB6\u5BBD|\u7816\u7EBF1|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-bgp.tunnel.dlidli.de",
+      "Port": 23453,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "6c00cfd6cce40c936c3e16c1",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u53F0\u6E7E|\u5BB6\u5BBD|\u7816\u7EBF2|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-ct.iepl.dlidli.de",
+      "Port": 33453,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "adc304fa7ee0e50a0ca379f1",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u5FB7\u56FD|\u7816\u7EBF1|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-bgp.tunnel.dlidli.de",
+      "Port": 23460,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "2986de2227c1dcca2dac51ae",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u5FB7\u56FD|\u7816\u7EBF2|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-ct.iepl.dlidli.de",
+      "Port": 33460,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "087f454cf073e555674bcfc4",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u65B0\u52A0\u5761|\u7816\u7EBF1|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-bgp.tunnel.dlidli.de",
+      "Port": 23454,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "7bbc81835436b45e69e86c7c",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u65B0\u52A0\u5761|\u7816\u7EBF2|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-ct.iepl.dlidli.de",
+      "Port": 33454,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "4890d8a7bbee41b9a66403df",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u65E5\u672C|\u7816\u7EBF1|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-bgp.tunnel.dlidli.de",
+      "Port": 23457,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "764c4b5e1c708dd04597f0d1",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u65E5\u672C|\u7816\u7EBF2|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-ct.iepl.dlidli.de",
+      "Port": 33457,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "ead3eac2224d5760bf08f01c",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u7F8E\u56FD|\u5BB6\u5BBDATT|\u7816\u7EBF1|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-bgp.tunnel.dlidli.de",
+      "Port": 23455,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "bbe0535f7dc9f28f75084d95",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u7F8E\u56FD|\u5BB6\u5BBDATT|\u7816\u7EBF2|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-ct.iepl.dlidli.de",
+      "Port": 33455,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "76751c3fca55592257e47fe7",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u7F8E\u56FD|\u5BB6\u5BBDCox|\u7816\u7EBF1|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-bgp.tunnel.dlidli.de",
+      "Port": 23456,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "0d075e930257b705e1c70e23",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u7F8E\u56FD|\u5BB6\u5BBDCox|\u7816\u7EBF2|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-ct.iepl.dlidli.de",
+      "Port": 33456,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "5a7437f3cf5d4ad2ff30e7dc",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u7F8E\u56FD|\u7816\u7EBF1|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-bgp.tunnel.dlidli.de",
+      "Port": 23458,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "d8eb13e27ce96abc5f6c5128",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u7F8E\u56FD|\u7816\u7EBF2|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-ct.iepl.dlidli.de",
+      "Port": 33458,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "833e00d058e3a0375aacb2d8",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u9999\u6E2F|Bage|\u7816\u7EBF1|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-bgp.tunnel.dlidli.de",
+      "Port": 23461,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "995b1215cbac301f9cd06596",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u9999\u6E2F|Bage|\u7816\u7EBF2|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-ct.iepl.dlidli.de",
+      "Port": 33461,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "2628b1d002b545f79f283c4a",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u9999\u6E2F|\u5BB6\u5BBD|\u7816\u7EBF1|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-bgp.tunnel.dlidli.de",
+      "Port": 23452,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "d26adac5512f3a0780d38c22",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u9999\u6E2F|\u5BB6\u5BBD|\u7816\u7EBF2|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-ct.iepl.dlidli.de",
+      "Port": 33452,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "0a70ce510dc16984f995a0af",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u9999\u6E2F|\u7816\u7EBF1|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-bgp.tunnel.dlidli.de",
+      "Port": 23451,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "889bc0b7bcba669d1a26f2a7",
+      "Enabled": true
+    },
+    {
+      "Name": "[ss]\u9999\u6E2F|\u7816\u7EBF2|x25",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "zf-ct.iepl.dlidli.de",
+      "Port": 33451,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "4eea56ba376b686e632acd72",
+      "Enabled": true
+    },
+    {
+      "Name": "\u4EE5\u4E0B\u8282\u70B9\u4E0D\u63A8\u8350\u56FD\u5185\u7528\u6237\u4F7F\u7528",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "dns.hk.01.bgp.sdkdns.vip",
+      "Port": 38080,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "3d52c8c29008f34930b9d705",
+      "Enabled": true
+    },
+    {
+      "Name": "\u5269\u4F59\u6D41\u91CF\uFF1A888 GB",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "2.2.2.2",
+      "Port": 2222,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+      "NodeId": "aaaf642a53f714ba9e169a02",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE6\uD83C\uDDEA\u8FEA\u62DC-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 43497,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "00d883dd99a42d4ac54883ea",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE6\uD83C\uDDF7\u963F\u6839\u5EF7-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 43590,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "17328e77dd99844893f89438",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE6\uD83C\uDDFAAustralia-01 Z 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "dns.au.01.bgp.sdkdns.vip",
+      "Port": 38080,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "39684bfac0c17b3cdffb67d5",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE6\uD83C\uDDFA\u6FB3\u5927\u5229\u4E9A-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 34017,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "638fd9877e58bdee43774c0e",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE7\uD83C\uDDF7\u5DF4\u897F-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 43586,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "71d79e6b821e96c68a7bfffd",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE8\uD83C\uDDE6Canada-01 Z 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "dns.ca.01.bgp.sdkdns.vip",
+      "Port": 38080,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "ddeacac92cd9986352489fa7",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE8\uD83C\uDDE6\u52A0\u62FF\u5927-01 S T 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 34016,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "d7ccfb384d08676d3a91f0cc",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE9\uD83C\uDDEA\u5FB7\u56FD-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "sla.cn.964e995b7601.gogodns.xin",
+      "Port": 43583,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "98d1f99488af905be2870ec5",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEA\uD83C\uDDF8\u897F\u73ED\u7259-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "sla.cn.964e995b7601.gogodns.xin",
+      "Port": 46926,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "6b23861fb29582f3698fd4e8",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEB\uD83C\uDDF7\u6CD5\u56FD-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 43498,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "4ce0cae6dcb4baef57580ed9",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEC\uD83C\uDDE7U.K.-01 Z 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "dns.gb.01.bgp.sdkdns.vip",
+      "Port": 38080,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "d8ba7d172cb30e618b135f26",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEC\uD83C\uDDE7\u82F1\u56FD-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 44397,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "9e5d993c9626bdf62e44fa46",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0HongKong-01 Z 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "dns.hk.01.bgp.sdkdns.vip",
+      "Port": 38080,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "4ea3be9f2d44dee6c957e492",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0\u9999\u6E2F-02 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "sla.cn.964e995b7601.gogodns.xin",
+      "Port": 55201,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "7d67ecece7af1d73d0093257",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0\u9999\u6E2F-02 S DL 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "records.2hk.ecmtxt.com",
+      "Port": 55201,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "17f313b48b0dcd4c9cf2fcfc",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEE\uD83C\uDDE9\u5370\u5C3C-01 T 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 43394,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "339182bcd17751fc8dc1fb30",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEE\uD83C\uDDF3\u5370\u5EA6-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 42882,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "dde067e9a2819c9ddf6682c4",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEE\uD83C\uDDF9\u610F\u5927\u5229-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 46927,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "654cc8bf1909c455b4933d84",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5Japan-01 Z 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "dns.jp.01.bgp.sdkdns.vip",
+      "Port": 38080,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "dbaeb5a96aa89087d3cbbbc0",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5\u65E5\u672C-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "sla.cn.964e995b7601.gogodns.xin",
+      "Port": 27001,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "7adb316dfcd3acf82706a9fc",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5\u65E5\u672C-02 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 27002,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "5c74d0590282243ba231b499",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5\u65E5\u672C-03 S DL 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "records.2hk.ecmtxt.com",
+      "Port": 27002,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "bf1c9b57fe85c9cfe90abf75",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF0\uD83C\uDDF7kr-oracle-wawo",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "23.141.52.136",
+      "Port": 25212,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+      "NodeId": "236baf9de3a0a8d778c7e098",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF0\uD83C\uDDF7\u97E9\u56FD-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 46668,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "cf948632ced90ecb661efef9",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF2\uD83C\uDDFD\u58A8\u897F\u54E5-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "sla.cn.964e995b7601.gogodns.xin",
+      "Port": 43592,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "eab15f037f7933c8304ce740",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF2\uD83C\uDDFE\u9A6C\u6765\u897F\u4E9A-01S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 43393,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "466232b1d8e1861ceb3fe07c",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF2\uD83C\uDDFE\u9A6C\u6765\u897F\u4E9A-02S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 43383,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "abf45d7205adac7caab5b7c0",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF3\uD83C\uDDEC\u5C3C\u65E5\u5229\u4E9A-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 43451,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "c6b5013ae14560a419b1771f",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF5\uD83C\uDDED\u83F2\u5F8B\u5BBE-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 27408,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "e6bfaaefdb030aab111f11fb",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF7\uD83C\uDDFARussia-01 Z 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "dns.ru.01.bgp.sdkdns.vip",
+      "Port": 38080,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "21ce7538d88fc5bdbbf9c63b",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF8\uD83C\uDDECSingapore-01 Z 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "dns.sg.01.bgp.sdkdns.vip",
+      "Port": 38080,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "b6c2ca1ca9056f87703d92aa",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF8\uD83C\uDDEC\u65B0\u52A0\u5761-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 27401,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "a6d50ca9bf7d69652f4445e0",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF8\uD83C\uDDEC\u65B0\u52A0\u5761-02 S DL 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "records.2hk.ecmtxt.com",
+      "Port": 42881,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "9acfec0975adf18e8706591c",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF9\uD83C\uDDED\u6CF0\u56FD-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 43392,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "f05c685fbce0f5ecc40c24e0",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF9\uD83C\uDDF7Turkey-01 Z 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "dns.tr.01.bgp.sdkdns.vip",
+      "Port": 38080,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "6147a6c582ae82e2001b199e",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF9\uD83C\uDDF7\u571F\u8033\u5176-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 43397,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "f91ab6b6eb2bce4ddddff8ce",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF9\uD83C\uDDFCTaiwan-01 Z 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "dns.tw.01.bgp.sdkdns.vip",
+      "Port": 38080,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "8a543a0895d5638cc78e95d9",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF9\uD83C\uDDFC\u53F0\u6E7E-02 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "sla.cn.964e995b7601.gogodns.xin",
+      "Port": 27202,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "3170c38797c65dd4943c16e3",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8U.S.-01 Z 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "dns.us.01.bgp.sdkdns.vip",
+      "Port": 38080,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "2048ba1948bbe9a404dce0a4",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8\u7F8E\u56FD-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 27301,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "419f26defa36e9c27bdef921",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8\u7F8E\u56FD-02 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "sla.cn.964e995b7601.gogodns.xin",
+      "Port": 33505,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "619978d38edb08f143ae455c",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8\u7F8E\u56FD-03 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 33506,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "7320c84c8e9d1100852a13ab",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8\u7F8E\u56FD-03 S DL 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "records.2hk.ecmtxt.com",
+      "Port": 33506,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "122a2072bdd782efcc632f46",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFB\uD83C\uDDF3\u8D8A\u5357-01 S 1.0x",
+      "Type": "ss",
+      "ProtocolId": 1,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 43396,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "c55736f1ad82bb0231883daa",
+      "Enabled": true
+    },
+    {
+      "Name": "\u65B0\u52A0\u5761021|vm",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "xc.abucode.me",
+      "Port": 8003,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "cff82f8ec630a7f4055f98ed",
+      "Enabled": true
+    },
+    {
+      "Name": "\u65E5\u672C001-\u9AD8\u901F\u4E13\u7EBFvm",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "xd.macfun.org",
+      "Port": 8003,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "5362f930b8a40dd81950cf94",
+      "Enabled": true
+    },
+    {
+      "Name": "\u72EC\u4EAB\u65E5\u672C-07",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "108.171.45.138",
+      "Port": 32552,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+      "NodeId": "6ffd853959eefc367a6fb8e7",
+      "Enabled": true
+    },
+    {
+      "Name": "\u72EC\u4EAB\u97E9\u56FD-06",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "108.165.140.241",
+      "Port": 12235,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+      "NodeId": "eed01bc6e2ff0e95b69b8082",
+      "Enabled": true
+    },
+    {
+      "Name": "\u72EC\u4EAB\u97E9\u56FDor-05",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "161.118.136.62",
+      "Port": 23620,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+      "NodeId": "80e7eade704b9dcdca11af90",
+      "Enabled": true
+    },
+    {
+      "Name": "\u72EC\u4EAB\u9A6C\u6765-08",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "awsxjp.1000morning.xyz",
+      "Port": 22331,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+      "NodeId": "a200b8fa1b106cbfd2c2280b",
+      "Enabled": true
+    },
+    {
+      "Name": "\u7F8E\u56FD001-\u9AD8\u901F\u4E13\u7EBFvm",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "xx.macfun.org",
+      "Port": 8003,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "60344a1de9da96a44a7c9010",
+      "Enabled": true
+    },
+    {
+      "Name": "\u7F8E\u56FDasb|vm",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "xc.macfun.org",
+      "Port": 8003,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "1f660724d3ed4bbdd26d635a",
+      "Enabled": true
+    },
+    {
+      "Name": "\u7F8E\u56FDUS01|vm",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "xa.macfun.org",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "e370f89b8863dfa1929e9e3d",
+      "Enabled": true
+    },
+    {
+      "Name": "\u9A6C\u6765\u897F\u4E9AMA01-\u9AD8\u901F\u4E13\u7EBFvm",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "xa.abucode.me",
+      "Port": 8443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "2c7ecd65d29157e10403bfc4",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEB\uD83C\uDDF7 \u6CD5\u56FD (4)",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "m.cnmjin.net",
+      "Port": 16622,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "07b3b269d981af324e6a19cc",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0 Hong Kong, Hong Kong | [BL]",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "m.cnmjin.net",
+      "Port": 16622,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "57cf3530dc7478f841881890",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8 United States, Chicago | \uD83C\uDF10 | [BL]",
+      "Type": "vmess",
+      "ProtocolId": 2,
+      "Server": "104.21.0.1",
+      "Port": 80,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "49063e494f91b21edf63e913",
+      "Enabled": true
+    },
+    {
+      "Name": "HKHC-VLESS-1000G",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "162.141.137.164",
+      "Port": 24443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LM8Hf1pKX7MH.yaml",
+      "NodeId": "1b9feefb0a79f89e23d7d3fe",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u53F0\u6E7E|Hinet\u5BB6\u5BBD|x1",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "hinet.7li7li.vip",
+      "Port": 8443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "06376a221f5409392cbdbc47",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u5FB7\u56FD|9929|\u4E09\u7F511|x3",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "de1.mhyidc.7li7li.vip",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "1d7c997d22736403bef9fb4c",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u5FB7\u56FD|9929|\u4E09\u7F512|x3",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "de2.mhyidc.7li7li.vip",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "d21aef7627404255a1fdee46",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u5FB7\u56FD|\u6CD5\u5170\u514B\u798F|x1",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "de.bage.7li7li.vip",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "2b1a20cb50ebae4ccac1739b",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u65B0\u52A0\u5761|AWS|\u4E09\u7F51|x4",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "sg.aws.dlidli.de",
+      "Port": 40002,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "f907554a20f170db0ac3bc9f",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u65E5\u672C|AWS|\u4E09\u7F51|x4",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "jp.aws.dlidli.de",
+      "Port": 40003,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "4be94fbb2ff465c6240a9508",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u65E5\u672C|\u5BB6\u5BBD|RFC|\u4E09\u7F51\u4F18\u5316|x1",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "jp.rfc.7li7li.vip",
+      "Port": 8443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "68e6c7b999d2ae1a851cba49",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u65E5\u672C|\u8F6F\u94F6|1G\u7ADE\u6280\u573A|x0.5",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "jp.acck.huawei.7li7li.vip",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "d31dd63b7559c96417c411bb",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u65E5\u672C|\u8F6F\u94F6|\u4E09\u7F51|x2",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "jp.bage.7li7li.vip",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "35841a3b771ff013e01faaa5",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u7F8E\u56FD|\u5BB6\u5BBD|ATT|AWS|x6",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "jp.aws.dlidli.de",
+      "Port": 40006,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "30014b0f7dc9fc14318e592a",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u7F8E\u56FD|\u5BB6\u5BBD|ATT|x5",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "us6t.isvoro.7li7li.vip",
+      "Port": 1443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "eabbe6a03dcb81115ad03e79",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u7F8E\u56FD|\u5BB6\u5BBD|Cox|x5",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "cox.sixty.7li7li.vip",
+      "Port": 1443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "f83b323269ee0a1099bd994d",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u7F8E\u56FD|\u5BB6\u5BBD|DMIT1|\u79FB\u52A8|\u8054\u901A|x6",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "cmi.dmit.7li7li.vip",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "3fd5cc24d90d7b898ed97773",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u7F8E\u56FD|\u5BB6\u5BBD|Wave|\u4E34\u65F6|x5",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "wave5.sixty.7li7li.vip",
+      "Port": 1443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "003f49cb47e6d54389d653ed",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u7F8E\u56FD|\u6D1B\u6749\u77F6|x1",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "us2.bage.7li7li.vip",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "7ba03742dadfe5ba8e252a98",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u82F1\u56FD|\u5BB6\u5BBD|x1",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "gb.innova.7li7li.vip",
+      "Port": 8443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "67c8282f0d864df0b88fb56d",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u9999\u6E2F|HKT\u5BB6\u5BBD|x2",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "hkt777.7li7li.vip",
+      "Port": 8443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "8f6fa5351b0b3c8a7b4bb9d9",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u9999\u6E2F|\u4E09\u7F511|x2",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "hk2.yxvm.7li7li.vip",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "954dbfec130875fd41a2c176",
+      "Enabled": true
+    },
+    {
+      "Name": "[vless]\u9999\u6E2F|\u79FB\u52A8|x1",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "hk2.bage.7li7li.vip",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "6a073fd9164418b896ce4072",
+      "Enabled": true
+    },
+    {
+      "Name": "\u5269\u4F59\u6D41\u91CF\uFF1A493.31 GB",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "free.fugui.lol",
+      "Port": 47396,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+      "NodeId": "858774b14110eceae5b76783",
+      "Enabled": true
+    },
+    {
+      "Name": "\u5957\u9910\u5230\u671F\uFF1A2027-01-06",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "free.fugui.lol",
+      "Port": 47396,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+      "NodeId": "91a60bfd50a6b6e6739fe954",
+      "Enabled": true
+    },
+    {
+      "Name": "\u5E2D\u4F4D\u4FDD\u6D3B \u00B7 \u5230\u671F 12-21 15:10",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "proxy.mcii.cc",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "b12bbaffa969794891e80e5c",
+      "Enabled": true
+    },
+    {
+      "Name": "\u5FB7\u56FD1 \u514D\u8D39\u7EBF\u8DEF 1x",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "free.fugui.lol",
+      "Port": 19482,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+      "NodeId": "8f214eef4baa6d5146657395",
+      "Enabled": true
+    },
+    {
+      "Name": "\u65B0\u52A0\u5761021|vl",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "xc.abucode.me",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "2c4eef0845af59d274658788",
+      "Enabled": true
+    },
+    {
+      "Name": "\u65B0\u52A0\u57611 \u514D\u8D39\u7EBF\u8DEF 1x",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "free.fugui.lol",
+      "Port": 51283,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+      "NodeId": "6fb59a405baa0c32d61ca7c4",
+      "Enabled": true
+    },
+    {
+      "Name": "\u65E5\u672C002-\u9AD8\u901F\u4E13\u7EBFvl",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "xd.macfun.org",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "94bad33b30aa3da5858d8f63",
+      "Enabled": true
+    },
+    {
+      "Name": "\u65E5\u672C1 \u514D\u8D39\u7EBF\u8DEF 1x",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "free.fugui.lol",
+      "Port": 24519,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+      "NodeId": "30707cb566b868a118887056",
+      "Enabled": true
+    },
+    {
+      "Name": "\u6C38\u4E45\u5B98\u7F51:\u5BCC\u8D35.lol",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "free.fugui.lol",
+      "Port": 47396,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+      "NodeId": "9e0681fd376e1946283a2916",
+      "Enabled": true
+    },
+    {
+      "Name": "\u7F8E\u56FD002-\u9AD8\u901F\u4E13\u7EBFvl",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "xx.macfun.org",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "97998cfc41cdd524d5e7e196",
+      "Enabled": true
+    },
+    {
+      "Name": "\u7F8E\u56FD1 \u514D\u8D39\u7EBF\u8DEF 1x",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "free.fugui.lol",
+      "Port": 38741,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+      "NodeId": "9ab0fb4f58b9885b05ae3a9e",
+      "Enabled": true
+    },
+    {
+      "Name": "\u7F8E\u56FDasb|vl",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "xc.macfun.org",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "b182e12e0c77b3def8623dea",
+      "Enabled": true
+    },
+    {
+      "Name": "\u7F8E\u56FDUS01|vl",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "xa.macfun.org",
+      "Port": 8004,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "8b41312f123d3829f0441d01",
+      "Enabled": true
+    },
+    {
+      "Name": "\u82F1\u56FD1 \u514D\u8D39\u7EBF\u8DEF 1x",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "free.fugui.lol",
+      "Port": 62015,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+      "NodeId": "29f5ce30e1ff1e6b3105916d",
+      "Enabled": true
+    },
+    {
+      "Name": "\u8DDD\u79BB\u4E0B\u6B21\u91CD\u7F6E\u5269\u4F59\uFF1A30 \u5929",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "free.fugui.lol",
+      "Port": 47396,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+      "NodeId": "c011f971b5eeaf4ceee1dded",
+      "Enabled": true
+    },
+    {
+      "Name": "\u9999\u6E2F1 \u514D\u8D39\u7EBF\u8DEF 1x",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "free.fugui.lol",
+      "Port": 47396,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+      "NodeId": "fab87c54e625bbecc7092cea",
+      "Enabled": true
+    },
+    {
+      "Name": "\u9999\u6E2F2 \u514D\u8D39\u7EBF\u8DEF 1x",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "free.fugui.lol",
+      "Port": 54075,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RiDmgKLDbOkM.yaml",
+      "NodeId": "6b26b1d45132d5404b3d7a2b",
+      "Enabled": true
+    },
+    {
+      "Name": "\u9A6C\u6765\u897F\u4E9AMA02-\u9AD8\u901F\u4E13\u7EBFvl",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "xa.abucode.me",
+      "Port": 2443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "9e74557f6429dc6ba6982f98",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE9\uD83C\uDDEA\u5FB7\u56FD-02 V 1.0x",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "product.infralinkplus.com",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "900c27d149d93d6ae12dfbec",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE9\uD83C\uDDEA\u5FB7\u56FD\u9632\u5931\u8054vless",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "de.jichang.pp.ua",
+      "Port": 26261,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+      "NodeId": "c54a88d13c62ce9d1eef2810",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0\u9999\u6E2F-04 V 1.0x",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "architecture.infralinkplus.com",
+      "Port": 8443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "7107e8622030fc9552dd5fd7",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5\u65E5\u672C-05 V 1.0x",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "solution.infralinkplus.com",
+      "Port": 8443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "ddd579cd9caa6d9b5aebcd6f",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF0\uD83C\uDDF7\u97E9\u56FD\u9632\u5931\u8054vless",
+      "Type": "vless",
+      "ProtocolId": 3,
+      "Server": "kr.jichang.pp.ua",
+      "Port": 26293,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+      "NodeId": "11641d14c69715cc0686342e",
+      "Enabled": true
+    },
+    {
+      "Name": "Expire: 2026-12-10",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8101,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "41c5c4673d9de4b2272bee75",
+      "Enabled": true
+    },
+    {
+      "Name": "Traffic: 1.65 GB / 100 GB",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8101,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "7c5896eaef70b20f03eef4ac",
+      "Enabled": true
+    },
+    {
+      "Name": "\u5269\u4F59\u6D41\u91CF\uFF1A48.25 GB",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 27101,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "d233a16c7b9e180ef58983ae",
+      "Enabled": true
+    },
+    {
+      "Name": "\u53D1\u9001\u90AE\u4EF6\u201C\u5B98\u7F51\u201D\u81F3sdkdns17@gmail.com\u83B7\u53D6\u6700\u65B0\u5730\u5740",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 27101,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "69f4e51c4f6a3b730d6b3485",
+      "Enabled": true
+    },
+    {
+      "Name": "\u5957\u9910\u5230\u671F\uFF1A\u957F\u671F\u6709\u6548",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 27101,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "529871e803676cf4f5fcd96f",
+      "Enabled": true
+    },
+    {
+      "Name": "\u6700\u65B0\u5B98\u7F51meta.sdkdns.com",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 27101,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "ac80c343553c7962a6b256a5",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE6\uD83C\uDDF7 ARG \u963F\u6839\u5EF7 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8606,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "50e43184b4a603943a80373d",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE6\uD83C\uDDFA AUS \u6FB3\u6D32 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8610,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "20b8a9565ff0b84f04ec0eb0",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE7\uD83C\uDDF7 BRA \u5DF4\u897F 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8607,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "909600ebe597de6648594d4d",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE8\uD83C\uDDE6 CAN \u52A0\u62FF\u5927 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8612,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "c840a4e4bb177d139d97c5db",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE8\uD83C\uDDE6 \u52A0\u62FF\u5927(yudou99.com \u7389\u8C46\u5206\u4EAB) (3)",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "www.wto.org",
+      "Port": 8443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "d9e85e93e583a3e777da464c",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE8\uD83C\uDDF3 TWN \u53F0\u6E7E 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8401,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "5e42e6232f0c4ac9ba9b2235",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE8\uD83C\uDDF3 TWN \u53F0\u6E7E 02",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8400,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "a9ee17669f3afa398eac6583",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE9\uD83C\uDDEA DEU \u5FB7\u56FD 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-bj.linkcubecloud.org",
+      "Port": 8603,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "56a0b10aafe20f33ceb02c33",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE9\uD83C\uDDEA DEU \u5FB7\u56FD 02",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-bj.linkcubecloud.org",
+      "Port": 8602,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "435e45f438c85c36d330ae08",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEC\uD83C\uDDE7 GBR \u82F1\u56FD 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-bj.linkcubecloud.org",
+      "Port": 8601,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "e181f4cf2fc42d60b223a1bc",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEC\uD83C\uDDE7 GBR \u82F1\u56FD 02",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-bj.linkcubecloud.org",
+      "Port": 8600,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "7d167b103e3c419a48bd7b0d",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0 HKG \u9999\u6E2F 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8101,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "2eb0854a432b5360e2a249cd",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0 HKG \u9999\u6E2F 02",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8103,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "5d9196ecf52a5205f14e2e6d",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0 HKG \u9999\u6E2F 03",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8102,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "1dff4cced079761380746ba0",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0 HKG \u9999\u6E2F 04",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8100,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "68eeecf1a9bbb599242a71aa",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0 HKG \u9999\u6E2F 05",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8105,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "b71fd221984ba2f7e41d0227",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0 HKG \u9999\u6E2F 06",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8107,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "726568c879ad0d2c19137f38",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0 HKG \u9999\u6E2F 07",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8106,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "a8a7fde7ffcaf96d1cfd1cc2",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0 HKG \u9999\u6E2F 08",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8104,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "94cd3a8f0101ca1a4eee215a",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0\u9999\u6E2F-01 T 1.0x",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 27101,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "78385f8632786901cd89b4b7",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEE\uD83C\uDDF3 IND \u5370\u5EA6 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8611,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "6dce348109fe71c3d0efd5c5",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5 JPN \u65E5\u672C 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8201,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "394a605ef6bad0bf7573a119",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5 JPN \u65E5\u672C 02",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8203,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "31bbe2120b1dd0d4fa16a6b3",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5 JPN \u65E5\u672C 03",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8202,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "4f0aa16b9ea6ce29d9c76f65",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5 JPN \u65E5\u672C 04",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8200,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "2063eb873818d7d9d8e8d100",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5 JPN \u65E5\u672C 05",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8205,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "cc4bfccfa01820aecbe13424",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5 JPN \u65E5\u672C 06",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8207,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "112efa6ad64c5d078c4cfc4f",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5 JPN \u65E5\u672C 07",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8206,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "b964731a46c935339fd86d14",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5 JPN \u65E5\u672C 08",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8204,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "1b7480aeb495b8a7e67bc939",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF0\uD83C\uDDF7 KOR \u97E9\u56FD 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8609,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "222bdca93eae07bce5492d10",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF0\uD83C\uDDF7 KOR \u97E9\u56FD 02",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8608,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "41b556a2d194e87cc77590d7",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF3\uD83C\uDDF1 NLD \u8377\u5170 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-bj.linkcubecloud.org",
+      "Port": 8605,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "66121d0decebc67152693856",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF3\uD83C\uDDF1 NLD \u8377\u5170 02",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-bj.linkcubecloud.org",
+      "Port": 8604,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "1c196802723b6cb0ee30b2e5",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF7\uD83C\uDDFA RUS \u4FC4\u7F57\u65AF 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-bj.linkcubecloud.org",
+      "Port": 8613,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "18efdb25211b61b675eabab5",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF8\uD83C\uDDEC SGP \u72EE\u57CE 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8301,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "1bebd6185e2b9ef7ae2c4c4d",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF8\uD83C\uDDEC SGP \u72EE\u57CE 02",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8305,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "2ecad82c44bec169e50a403c",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF8\uD83C\uDDEC SGP \u72EE\u57CE 03",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8307,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "32ff2caa2b2618e7faa27287",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF8\uD83C\uDDEC SGP \u72EE\u57CE 04",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8300,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "c3c8bdebd260b553ae56e86a",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF8\uD83C\uDDEC SGP \u72EE\u57CE 05",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8304,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "34063f742d163f4d6346ce7d",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF8\uD83C\uDDEC SGP \u72EE\u57CE 06",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8302,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "971000f209a655e56447f6a5",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF8\uD83C\uDDEC SGP \u72EE\u57CE 07",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8306,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "5ee11073668bcc694ac34494",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF8\uD83C\uDDEC SGP \u72EE\u57CE 08",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-gz.linkcubecloud.org",
+      "Port": 8303,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "1a087d0a555aa540d336abed",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF9\uD83C\uDDF7 TUR \u571F\u8033\u5176 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-bj.linkcubecloud.org",
+      "Port": 8614,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "731504274ac6eb9d7f702846",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF9\uD83C\uDDFC\u53F0\u6E7E-01 T 1.0x",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 27201,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "793c8dcd16dfd53bd412c59a",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8 USA \u7F8E\u56FD 01",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8501,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "fbca6a1d0d6b907bfbf10ca0",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8 USA \u7F8E\u56FD 02",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8503,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "f7fd7bf1b3602aeb99bc205a",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8 USA \u7F8E\u56FD 03",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8502,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "d0a631b1e3176f9d08af76c8",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8 USA \u7F8E\u56FD 04",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8500,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "c04304e04b9567a6814f9328",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8 USA \u7F8E\u56FD 05",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8505,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "c708f42d282862057765f2fa",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8 USA \u7F8E\u56FD 06",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8507,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "5f36f0faffa973ad6ed2bc80",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8 USA \u7F8E\u56FD 07",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8506,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "223a840cd261e2c0cb966ef9",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8 USA \u7F8E\u56FD 08",
+      "Type": "trojan",
+      "ProtocolId": 4,
+      "Server": "oracle-sh.linkcubecloud.org",
+      "Port": 8504,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RIuxWDT8O5Es.yaml",
+      "NodeId": "4302eb068a73b161e9d903ae",
+      "Enabled": true
+    },
+    {
+      "Name": "[Hy2]\u5FB7\u56FD|9929|\u4E09\u7F511|x3",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "de1.mhyidc.7li7li.vip",
+      "Port": 47383,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "8826434036b977c956eeb8ce",
+      "Enabled": true
+    },
+    {
+      "Name": "[Hy2]\u65E5\u672C|\u5BB6\u5BBD|RFC|\u4E09\u7F51\u4F18\u5316|x1",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "jp.rfc.7li7li.vip",
+      "Port": 44488,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "e247104959eb1426a34b7744",
+      "Enabled": true
+    },
+    {
+      "Name": "[Hy2]\u65E5\u672C|\u8F6F\u94F6|1G\u7ADE\u6280\u573A|x0.5",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "jp.acck.huawei.7li7li.vip",
+      "Port": 46340,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "ef6b14323c53cc85047ea358",
+      "Enabled": true
+    },
+    {
+      "Name": "[Hy2]\u7F8E\u56FD|\u5BB6\u5BBD|Cox|x5",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "cox.sixty.7li7li.vip",
+      "Port": 48580,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "6ea260cade3216f41dd102f2",
+      "Enabled": true
+    },
+    {
+      "Name": "[Hy2]\u7F8E\u56FD|\u5BB6\u5BBD|DMIT1|\u79FB\u52A8|\u8054\u901A|x6",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "eb4.dmit.7li7li.vip",
+      "Port": 30915,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "4044dc57c7faf57bc9eae445",
+      "Enabled": true
+    },
+    {
+      "Name": "[Hy2]\u7F8E\u56FD|\u5BB6\u5BBD|NTT|\u4E09\u7F51\u4F18\u53161|x5",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "cn4.raksmart.7li7li.vip",
+      "Port": 45566,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "752154b6d2007066fff4c088",
+      "Enabled": true
+    },
+    {
+      "Name": "[Hy2]\u7F8E\u56FD|\u6D1B\u6749\u77F6|x1",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "us2.bage.7li7li.vip",
+      "Port": 38231,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "f38044a5f767f1d491d1d0bf",
+      "Enabled": true
+    },
+    {
+      "Name": "[Hy2]\u9999\u6E2F|HKT\u5BB6\u5BBD|x2",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "hkt777.7li7li.vip",
+      "Port": 44783,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "a7ca8b0cb7383002e8a01469",
+      "Enabled": true
+    },
+    {
+      "Name": "[Hy2]\u9999\u6E2F|\u4E09\u7F511|x2",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "hk2.yxvm.7li7li.vip",
+      "Port": 37944,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "2f6edb81c443d213f79d429e",
+      "Enabled": true
+    },
+    {
+      "Name": "[Hy2]\u9999\u6E2F|\u79FB\u52A8|x1",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "hk2.bage.7li7li.vip",
+      "Port": 35873,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RK9PG3uZfiQh.yaml",
+      "NodeId": "9772ca42f6fb6d910a7ec192",
+      "Enabled": true
+    },
+    {
+      "Name": "\u65B0\u52A0\u5761021|h2",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "xc.abucode.me",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "1228ebdfad738fb80ed9672b",
+      "Enabled": true
+    },
+    {
+      "Name": "\u65E5\u672C003-\u9AD8\u901F\u4E13\u7EBFh2",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "xd.macfun.org",
+      "Port": 11101,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "25909c1181b091222ce5fb8b",
+      "Enabled": true
+    },
+    {
+      "Name": "\u7F8E\u56FD003-\u9AD8\u901F\u4E13\u7EBFh2",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "xx.macfun.org",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "c6f0e81c3452fa03a82b6965",
+      "Enabled": true
+    },
+    {
+      "Name": "\u7F8E\u56FDasb|h2",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "xc.macfun.org",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "a1a772d11eec44f1c7a1c0e0",
+      "Enabled": true
+    },
+    {
+      "Name": "\u7F8E\u56FD\u6D1B\u6749\u77F601|h2",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "xa.macfun.org",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "168a3fef97d0bdf32e74ee4e",
+      "Enabled": true
+    },
+    {
+      "Name": "\u9A6C\u6765\u897F\u4E9AMA03-\u9AD8\u901F\u4E13\u7EBFh2",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "xa.abucode.me",
+      "Port": 443,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R3s9KVTNGe2M.yaml",
+      "NodeId": "bb5e199dea31865435443925",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDE9\uD83C\uDDEA\u5FB7\u56FD\u9632\u5931\u8054hy2",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "de.jichang.pp.ua",
+      "Port": 56726,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+      "NodeId": "48be31f5fc8ea04572d3ea1f",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF0\uD83C\uDDF7kr-oracle",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "168.107.51.109",
+      "Port": 34727,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+      "NodeId": "35054d552d6bf42f1069cc53",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDF0\uD83C\uDDF7\u97E9\u56FD\u9632\u5931\u8054hy2",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "kr.jichang.pp.ua",
+      "Port": 20089,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\LuQREQQ1iFY0.yaml",
+      "NodeId": "47a9be2ed6f40bd84cf15ac3",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDFA\uD83C\uDDF8\u7F8E\u56FD-04 H 1.0x",
+      "Type": "hysteria2",
+      "ProtocolId": 7,
+      "Server": "records.u2.ecmtxt.com",
+      "Port": 13003,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "2ef09c606fa25a8216c4fa76",
+      "Enabled": true
+    },
+    {
+      "Name": "\u6CE8\u610F:\u8282\u70B9\u8D85\u65F6\u9700\u540C\u6B65\u7CFB\u7EDF\u65F6\u95F4",
+      "Type": "anytls",
+      "ProtocolId": 12,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 21007,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "c719a7bd827a8b7c800af279",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDED\uD83C\uDDF0\u9999\u6E2F-03 A 1.0x",
+      "Type": "anytls",
+      "ProtocolId": 12,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 21007,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "a91c8636740480e347ca5776",
+      "Enabled": true
+    },
+    {
+      "Name": "\uD83C\uDDEF\uD83C\uDDF5\u65E5\u672C-04 A 1.0x",
+      "Type": "anytls",
+      "ProtocolId": 12,
+      "Server": "productandservice.infralinkplus.com",
+      "Port": 22269,
+      "ConfigPath": "C:\\Users\\13247\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\R9lyySB6AV5v.yaml",
+      "NodeId": "47a69592e61cda385537d000",
+      "Enabled": true
+    }
+  ],
+  "Errors": [],
+  "TotalFiles": 8,
+  "TotalNodes": 216
+}

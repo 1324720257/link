@@ -1,0 +1,17 @@
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\bin\Release\net8.0\ClashTrafficMarker.exe
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\bin\Release\net8.0\ClashTrafficMarker.deps.json
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\bin\Release\net8.0\ClashTrafficMarker.runtimeconfig.json
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\bin\Release\net8.0\ClashTrafficMarker.dll
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\bin\Release\net8.0\ClashTrafficMarker.pdb
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\bin\Release\net8.0\YamlDotNet.dll
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\obj\Release\net8.0\ClashTrafficMarker.csproj.AssemblyReference.cache
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\obj\Release\net8.0\ClashTrafficMarker.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\obj\Release\net8.0\ClashTrafficMarker.AssemblyInfoInputs.cache
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\obj\Release\net8.0\ClashTrafficMarker.AssemblyInfo.cs
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\obj\Release\net8.0\ClashTrafficMarker.csproj.CoreCompileInputs.cache
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\obj\Release\net8.0\ClashTra.C3AFE6EA.Up2Date
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\obj\Release\net8.0\ClashTrafficMarker.dll
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\obj\Release\net8.0\refint\ClashTrafficMarker.dll
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\obj\Release\net8.0\ClashTrafficMarker.pdb
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\obj\Release\net8.0\ClashTrafficMarker.genruntimeconfig.cache
+C:\Users\13247\Desktop\vpn\maker\ClashTrafficMarker\src\ClashTrafficMarker\obj\Release\net8.0\ref\ClashTrafficMarker.dll

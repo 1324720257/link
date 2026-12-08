@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "Y3ntW/CeHe8=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\13247\\Desktop\\vpn\\maker\\ClashTrafficMarker\\src\\ClashTrafficMarker\\ClashTrafficMarker.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\13247\\.nuget\\packages\\yamldotnet\\16.3.0\\yamldotnet.16.3.0.nupkg.sha512"
+  ],
+  "logs": []
+}

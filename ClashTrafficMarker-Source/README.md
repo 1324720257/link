@@ -23,29 +23,35 @@ dotnet build -c Release
 dotnet run --project .\src\ClashTrafficMarker -- --output .\output\proxy-nodes.json
 ```
 
-程序检查以下常见目录（存在时）：
+程序仅扫描常见配置目录下的 `profiles` 子目录（存在时），不扫描 `providers` 和 `proxy_providers`：
 
-- `%APPDATA%\io.github.clash-verge-rev.clash-verge-rev`
-- `%APPDATA%\io.github.clash-verge-rev`
-- `%APPDATA%\clash-verge`
-- `%USERPROFILE%\.config\mihomo`
-- `%USERPROFILE%\.config\clash`
-- 程序目录下的 `data`、`profiles`
+- `%APPDATA%\io.github.clash-verge-rev.clash-verge-rev\profiles`
+- `%APPDATA%\io.github.clash-verge-rev\profiles`
+- `%APPDATA%\clash-verge\profiles`
+- `%USERPROFILE%\.config\mihomo\profiles`
+- `%USERPROFILE%\.config\clash\profiles`
+- 程序目录下的 `data\profiles`、`profiles`
 
 ## 指定目录
 
 ```powershell
-dotnet run --project .\src\ClashTrafficMarker -- --root "D:\ClashData" --output ".\output\proxy-nodes.json"
+dotnet run --project .\src\ClashTrafficMarker -- --root "D:\ClashData\profiles" --output ".\output\proxy-nodes.json"
 ```
 
 ## 输出
 
-JSON 包含扫描时间、发现的 YAML 文件、代理节点和解析错误。不会输出节点密码、UUID、订阅 URL 或其他认证字段。
+JSON 包含扫描时间、扫描到的 YAML 文件、包含代理定义的配置文件、代理节点和解析错误。不会输出节点密码、UUID、订阅 URL 或其他认证字段。
+
+- `TotalFiles`：扫描到的 YAML/YML 文件数。
+- `TotalConfigFiles`：包含根级 `proxies:` 节点的配置文件数。
+- `TotalNodes`：提取出的节点定义数量。
+- `NodeId`：节点定义 ID，包含配置文件路径；相同节点出现在不同配置文件时仍会分别保留。
+- `MatchId`：连接匹配 ID，不包含配置文件路径和节点名称，用于后续关联运行时连接。相同服务器、端口和协议的节点可能具有相同 MatchId，不能单独作为唯一节点标识。
 
 ## 第一阶段边界
 
 1. 只解析 YAML 中 `proxies:` 下的静态节点。
-2. 不代表节点当前正在使用。
+2. `Configured` 只表示节点定义存在于配置文件中，不代表节点当前正在使用。
 3. 暂不解析 `proxy-providers` 的运行时更新状态，也不追踪代理组当前选中项。
 4. 不读取/修改 Clash Verge 内部数据库，不改写原始配置。
 5. 配置文件可能包含订阅凭据；程序只读取本地文件，输出不包含认证字段。

@@ -45,11 +45,16 @@ public sealed class ConfigFileScanner
             EnumerateYamlFiles(root, yamlFiles, result.Errors);
         }
 
+        // 记录实际扫描到的全部 YAML/YML 文件，不能只统计代理配置文件。
+        result.ScannedFiles = yamlFiles
+            .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        // NodeId 包含配置文件路径，因此相同节点定义出现在不同配置文件时不会互相覆盖。
         Dictionary<string, ProxyNode> uniqueNodes =
             new(StringComparer.OrdinalIgnoreCase);
 
-        foreach (string file in yamlFiles.OrderBy(
-                     x => x, StringComparer.OrdinalIgnoreCase))
+        foreach (string file in result.ScannedFiles)
         {
             try
             {
@@ -85,6 +90,7 @@ public sealed class ConfigFileScanner
         result.Nodes = uniqueNodes.Values
             .OrderBy(x => x.ProtocolId)
             .ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(x => x.ConfigPath, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
         return result;
@@ -95,7 +101,7 @@ public sealed class ConfigFileScanner
     {
         string fullRoot = Path.GetFullPath(root);
 
-        // 关键修复：根目录本身也可能就是 rules/ruleset 等排除目录。
+        // 根目录本身也可能就是 rules/ruleset 等排除目录。
         if (IsExcludedDirectory(fullRoot))
             return;
 
@@ -106,7 +112,6 @@ public sealed class ConfigFileScanner
         {
             (string currentDirectory, int depth) = pending.Pop();
 
-            // 再检查当前目录，防止未来从其他入口加入排除目录。
             if (IsExcludedDirectory(currentDirectory))
                 continue;
 

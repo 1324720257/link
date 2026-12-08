@@ -1,5 +1,3 @@
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using ClashTrafficMarker.Discovery;
 using ClashTrafficMarker.Models;
 using ClashTrafficMarker.Output;
@@ -28,7 +26,8 @@ internal static class Program
             JsonExporter.Write(result, outputPath);
 
             Console.WriteLine($"扫描目录数: {roots.Count}");
-            Console.WriteLine($"发现配置文件: {result.TotalFiles}");
+            Console.WriteLine($"扫描到 YAML 文件: {result.TotalFiles}");
+            Console.WriteLine($"包含代理定义的配置文件: {result.TotalConfigFiles}");
             Console.WriteLine($"识别代理节点: {result.TotalNodes}");
             Console.WriteLine($"错误数量: {result.Errors.Count}");
             Console.WriteLine($"结果文件: {Path.GetFullPath(outputPath)}");

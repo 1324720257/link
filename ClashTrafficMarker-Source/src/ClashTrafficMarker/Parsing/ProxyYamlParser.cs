@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using YamlDotNet.RepresentationModel;
@@ -21,11 +22,9 @@ public sealed class ProxyYamlParser
             if (line.Length == 0)
                 continue;
 
-            // UTF-8 BOM 可能出现在文件第一行。
             if (line[0] == '\uFEFF')
                 line = line.Substring(1);
 
-            // 根级 YAML 键不能有缩进；忽略注释、空行及嵌套字段。
             if (line.Length == 0 ||
                 char.IsWhiteSpace(line[0]) ||
                 line[0] == '#')
@@ -55,6 +54,8 @@ public sealed class ProxyYamlParser
         YamlStream yaml = new();
         yaml.Load(reader);
 
+        string fullConfigPath = Path.GetFullPath(filePath);
+
         foreach (YamlDocument document in yaml.Documents)
         {
             if (document.RootNode is not YamlMappingNode root)
@@ -73,12 +74,13 @@ public sealed class ProxyYamlParser
 
                 string name = GetScalar(proxy, "name");
                 string type = GetScalar(proxy, "type").Trim().ToLowerInvariant();
-                string server = GetScalar(proxy, "server");
+                string server = GetScalar(proxy, "server").Trim();
                 string portText = GetScalar(proxy, "port");
 
                 if (string.IsNullOrWhiteSpace(type) ||
                     string.IsNullOrWhiteSpace(server) ||
-                    !int.TryParse(portText, out int port) ||
+                    !int.TryParse(portText, NumberStyles.Integer,
+                        CultureInfo.InvariantCulture, out int port) ||
                     port is < 1 or > 65535)
                 {
                     continue;
@@ -88,16 +90,17 @@ public sealed class ProxyYamlParser
                 {
                     Name = string.IsNullOrWhiteSpace(name)
                         ? $"{type}@{server}:{port}"
-                        : name,
+                        : name.Trim(),
                     Type = type,
                     ProtocolId = ProtocolMapper.GetId(type),
                     Server = server,
                     Port = port,
-                    ConfigPath = Path.GetFullPath(filePath),
-                    Enabled = true
+                    ConfigPath = fullConfigPath,
+                    Configured = true
                 };
 
                 node.NodeId = CreateNodeId(node);
+                node.MatchId = CreateMatchId(node);
                 result.Add(node);
             }
         }
@@ -132,12 +135,31 @@ public sealed class ProxyYamlParser
 
     private static string CreateNodeId(ProxyNode node)
     {
-        string identity = string.Join("|",
+        // Windows 路径不区分大小写；统一大小写后参与定义 ID。
+        string normalizedPath = Path.GetFullPath(node.ConfigPath).ToUpperInvariant();
+        string identity = string.Join("\0",
+            normalizedPath,
             node.Type.ToLowerInvariant(),
             node.Server.Trim().ToLowerInvariant(),
-            node.Port.ToString(),
+            node.Port.ToString(CultureInfo.InvariantCulture),
             node.Name.Trim());
 
+        return HashIdentity(identity);
+    }
+
+    private static string CreateMatchId(ProxyNode node)
+    {
+        // 连接匹配不依赖配置路径或节点显示名称。
+        string identity = string.Join("\0",
+            node.Type.ToLowerInvariant(),
+            node.Server.Trim().ToLowerInvariant(),
+            node.Port.ToString(CultureInfo.InvariantCulture));
+
+        return HashIdentity(identity);
+    }
+
+    private static string HashIdentity(string identity)
+    {
         byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(identity));
         return Convert.ToHexString(hash.AsSpan(0, 12)).ToLowerInvariant();
     }

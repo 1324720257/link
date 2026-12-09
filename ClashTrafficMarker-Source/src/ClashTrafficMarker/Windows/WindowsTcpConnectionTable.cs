@@ -74,7 +74,7 @@ public static class WindowsTcpConnectionTable
 
     private static void ReadIpv4Table(List<WindowsTcpConnection> connections)
     {
-        IntPtr buffer = GetTableBuffer(AfInet, out int bufferLength);
+        IntPtr buffer = GetTableBuffer(AfInet, out _);
         if (buffer == IntPtr.Zero)
             return;
 
@@ -110,7 +110,7 @@ public static class WindowsTcpConnectionTable
 
     private static void ReadIpv6Table(List<WindowsTcpConnection> connections)
     {
-        IntPtr buffer = GetTableBuffer(AfInet6, out int bufferLength);
+        IntPtr buffer = GetTableBuffer(AfInet6, out _);
         if (buffer == IntPtr.Zero)
             return;
 

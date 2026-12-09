@@ -1,6 +1,6 @@
-# ClashTrafficMarker - Phase 1
+# ClashTrafficMarker
 
-Windows 10/11 x64 用户态配置发现与协议解析原型。
+Windows 10/11 x64 用户态代理配置发现与 Mihomo 运行时连接采集工具。
 
 ## 环境
 
@@ -17,38 +17,53 @@ dotnet restore
 dotnet build -c Release
 ```
 
-## 扫描默认位置
+## 第一阶段：扫描本地配置
 
 ```powershell
 dotnet run --project .\src\ClashTrafficMarker -- --output .\output\proxy-nodes.json
 ```
 
-程序检查以下常见目录（存在时）：
-
-- `%APPDATA%\io.github.clash-verge-rev.clash-verge-rev`
-- `%APPDATA%\io.github.clash-verge-rev`
-- `%APPDATA%\clash-verge`
-- `%USERPROFILE%\.config\mihomo`
-- `%USERPROFILE%\.config\clash`
-- 程序目录下的 `data`、`profiles`
-
-## 指定目录
+指定目录：
 
 ```powershell
 dotnet run --project .\src\ClashTrafficMarker -- --root "D:\ClashData" --output ".\output\proxy-nodes.json"
 ```
 
-## 输出
+第一阶段只解析 YAML 中 `proxies:` 下的静态节点，不代表节点当前正在使用。输出不包含节点密码、UUID、订阅 URL 或其他认证字段。
 
-JSON 包含扫描时间、发现的 YAML 文件、代理节点和解析错误。不会输出节点密码、UUID、订阅 URL 或其他认证字段。
+## 第二阶段：Mihomo Runtime API
 
-## 第一阶段边界
+使用 Mihomo External Controller 的完整 HTTP/HTTPS 地址。Secret 在运行时交互输入，不通过命令行传递，也不会写入运行时 JSON。
 
-1. 只解析 YAML 中 `proxies:` 下的静态节点。
-2. 不代表节点当前正在使用。
-3. 暂不解析 `proxy-providers` 的运行时更新状态，也不追踪代理组当前选中项。
-4. 不读取/修改 Clash Verge 内部数据库，不改写原始配置。
-5. 配置文件可能包含订阅凭据；程序只读取本地文件，输出不包含认证字段。
-6. 协议编号是本项目的内部编号，不是 Mihomo 官方编号。
+```powershell
+dotnet run --project .\src\ClashTrafficMarker -- --runtime --controller "http://127.0.0.1:9097"
+```
 
-下一阶段应连接 Mihomo External Controller 的 `/proxies` 与 `/connections` API，并从活动连接中提取实际出站代理链路，再与节点定义关联。API 监听地址和 secret 应从实际运行配置读取，不能假设固定端口或无认证。
+也可以不传 `--controller`，程序会交互询问地址。
+
+可指定输出文件：
+
+```powershell
+dotnet run --project .\src\ClashTrafficMarker -- --runtime --controller "http://127.0.0.1:9097" --runtime-output ".\output\runtime-state.json"
+```
+
+第二阶段依次读取：
+
+- `GET /version`
+- `GET /proxies`
+- `GET /connections`
+
+运行时 JSON 保留 Mihomo 返回的代理/策略组对象，以及 TCP、UDP 全部活动连接的 metadata、chains、rule、流量计数等信息。
+
+## TCP/UDP 处理边界
+
+- 连接采集阶段同时保留 TCP 和 UDP，不因协议类型过滤连接。
+- 后续报文处理阶段只允许修改 TCP 报文。
+- UDP 报文必须保持原样，不添加、删除或修改任何报文字段。
+- 当前版本尚未实现 Windows Socket 关联、WFP 过滤或报文修改。
+
+## 安全边界
+
+- Controller 地址由用户提供，不假设固定端口。
+- API Secret 通过控制台隐藏输入，不写入日志或 JSON。
+- 建议仅将 External Controller 绑定到可信的本机/受控网络接口。

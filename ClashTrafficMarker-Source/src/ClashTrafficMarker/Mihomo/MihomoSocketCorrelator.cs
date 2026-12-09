@@ -179,6 +179,14 @@ public static class MihomoSocketCorrelator
         {
             // 进程可能已退出。
         }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            // 当前用户可能无权查询该进程。
+        }
+        catch (SecurityException)
+        {
+            // 当前用户可能无权查询该进程。
+        }
 
         return association;
     }

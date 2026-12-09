@@ -55,12 +55,24 @@ dotnet run --project .\src\ClashTrafficMarker -- --runtime --controller "http://
 
 运行时 JSON 保留 Mihomo 返回的代理/策略组对象，以及 TCP、UDP 全部活动连接的 metadata、chains、rule、流量计数等信息。
 
+## 第三阶段：Windows TCP Socket 关联
+
+运行时采集时同步读取 Windows IPv4/IPv6 TCP Owner-PID 表，并将 Mihomo TCP 连接与本机 Socket 做关联：
+
+- 首选四元组匹配：Mihomo `sourceIP:sourcePort` 对应 Windows Socket 的本地端点，Mihomo `inboundIP:inboundPort` 对应 Windows Socket 的远端端点。
+- 四元组完整匹配后，读取 Windows PID、进程名和可执行文件路径。
+- 如果 Mihomo 未提供入站端点，只允许唯一的本地端点匹配，并标记为 `PartialMatch`，不计入完整匹配。
+- 入站端点存在但四元组不一致时，不会仅凭源端口猜测进程。
+- UDP 连接继续保留在运行时数据中，但本阶段跳过 Socket 关联。
+
+关联结果写入每条连接的 `WindowsAssociation` 字段。匹配状态包括 `Matched`、`PartialMatch`、`NotFound`、`EndpointMismatch` 和 `Ambiguous`。
+
 ## TCP/UDP 处理边界
 
 - 连接采集阶段同时保留 TCP 和 UDP，不因协议类型过滤连接。
 - 后续报文处理阶段只允许修改 TCP 报文。
 - UDP 报文必须保持原样，不添加、删除或修改任何报文字段。
-- 当前版本尚未实现 Windows Socket 关联、WFP 过滤或报文修改。
+- 当前版本已实现只读 Windows TCP Socket 关联；尚未实现 WFP 过滤或报文修改。
 
 ## 安全边界
 

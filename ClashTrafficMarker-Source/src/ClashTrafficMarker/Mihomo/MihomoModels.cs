@@ -55,6 +55,9 @@ public sealed class MihomoConnection
 
     [JsonPropertyName("rulePayload")]
     public string RulePayload { get; set; } = "";
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalFields { get; set; }
 }
 
 public sealed class MihomoConnectionMetadata
@@ -115,6 +118,9 @@ public sealed class MihomoConnectionMetadata
 
     [JsonPropertyName("specialRules")]
     public string SpecialRules { get; set; } = "";
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalFields { get; set; }
 }
 
 public sealed class MihomoRuntimeState

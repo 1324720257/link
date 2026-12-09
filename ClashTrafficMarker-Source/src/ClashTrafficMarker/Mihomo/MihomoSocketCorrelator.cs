@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
+using System.Security;
 using ClashTrafficMarker.Windows;
 
 namespace ClashTrafficMarker.Mihomo;
@@ -34,7 +35,10 @@ public static class MihomoSocketCorrelator
         IEnumerable<MihomoConnection> mihomoConnections,
         IReadOnlyCollection<WindowsTcpConnection> windowsConnections)
     {
-        WindowsTcpConnection[] sockets = windowsConnections.ToArray();
+        // 只关联 ESTABLISHED，避免把 TIME_WAIT 等残留项归属给错误进程。
+        WindowsTcpConnection[] sockets = windowsConnections
+            .Where(socket => socket.State == 5)
+            .ToArray();
         SocketCorrelationSummary summary = new();
 
         foreach (MihomoConnection connection in mihomoConnections)
@@ -161,7 +165,8 @@ public static class MihomoSocketCorrelator
             catch (Exception ex) when (
                 ex is InvalidOperationException ||
                 ex is System.ComponentModel.Win32Exception ||
-                ex is NotSupportedException)
+                ex is NotSupportedException ||
+                ex is SecurityException)
             {
                 // PID/Socket 关联仍然有效；路径读取权限不足时保留为空。
             }

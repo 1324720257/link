@@ -58,6 +58,8 @@ public sealed class MihomoConnection
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalFields { get; set; }
+
+    public WindowsProcessAssociation? WindowsAssociation { get; set; }
 }
 
 public sealed class MihomoConnectionMetadata

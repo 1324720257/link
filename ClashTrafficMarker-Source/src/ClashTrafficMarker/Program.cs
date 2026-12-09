@@ -3,6 +3,7 @@ using ClashTrafficMarker.Mihomo;
 using ClashTrafficMarker.Models;
 using ClashTrafficMarker.Output;
 using ClashTrafficMarker.Parsing;
+using ClashTrafficMarker.Windows;
 
 namespace ClashTrafficMarker;
 
@@ -77,6 +78,13 @@ internal static class Program
         state.Connections = MihomoConnectionParser
             .GetConnections(state.Connections).ToList();
 
+        IReadOnlyList<WindowsTcpConnection> windowsSockets =
+            WindowsTcpConnectionTable.GetConnections();
+
+        SocketCorrelationSummary correlation =
+            MihomoSocketCorrelator.AssociateConnections(
+                state.Connections, windowsSockets);
+
         RuntimeJsonExporter.Write(state, outputPath);
 
         int tcpCount = MihomoConnectionParser.GetTcpConnections(
@@ -88,6 +96,12 @@ internal static class Program
         Console.WriteLine($"活动连接总数: {state.ConnectionCount}");
         Console.WriteLine($"TCP 连接数: {tcpCount}");
         Console.WriteLine($"UDP 连接数: {udpCount}");
+        Console.WriteLine($"Windows TCP Socket 数量: {windowsSockets.Count}");
+        Console.WriteLine($"四元组匹配成功: {correlation.Matched}");
+        Console.WriteLine($"仅源端点匹配（待核实）: {correlation.PartialMatches}");
+        Console.WriteLine($"未匹配: {correlation.NotMatched}");
+        Console.WriteLine($"存在歧义: {correlation.Ambiguous}");
+        Console.WriteLine($"非 TCP 跳过: {correlation.NonTcpSkipped}");
         Console.WriteLine($"累计上传: {state.UploadTotal}");
         Console.WriteLine($"累计下载: {state.DownloadTotal}");
         Console.WriteLine($"运行时数据: {Path.GetFullPath(outputPath)}");

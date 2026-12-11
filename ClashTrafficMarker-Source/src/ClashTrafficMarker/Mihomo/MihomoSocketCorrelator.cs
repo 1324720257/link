@@ -208,7 +208,7 @@ public static class MihomoSocketCorrelator
 
         return new WindowsProcessAssociation
         {
-            Status = allLocalMatches.Length > 0 ? "NotFound" : "NotFound",
+            Status = "NotFound",
             Diagnostic = CreateDiagnostic(
                 allLocalMatches,
                 Array.Empty<WindowsTcpConnection>(),

@@ -1,3 +1,4 @@
+using System.Net;
 using ClashTrafficMarker.Discovery;
 using ClashTrafficMarker.Mihomo;
 using ClashTrafficMarker.Models;
@@ -81,18 +82,35 @@ internal static class Program
         IReadOnlyList<WindowsTcpConnection> windowsSockets =
             WindowsTcpConnectionTable.GetConnections();
 
+        uint mihomoProcessId = ResolveMihomoProcessId(
+            controller, windowsSockets, GetOption(args, "--mihomo-pid"));
+
         SocketCorrelationSummary correlation =
             MihomoSocketCorrelator.AssociateConnections(
                 state.Connections, windowsSockets);
+
+        ConfigPathDiscovery discovery = new();
+        ConfigFileScanner scanner = new(new ProxyYamlParser());
+        ScanResult nodeScan = scanner.Scan(discovery.GetCandidateRoots());
+
+        state.OuterSocketSnapshot = OuterSocketCorrelator.AssociateConnections(
+            state.Connections,
+            nodeScan.Nodes,
+            windowsSockets,
+            mihomoProcessId);
 
         RuntimeJsonExporter.Write(state, outputPath);
 
         int tcpCount = MihomoConnectionParser.GetTcpConnections(
             state.Connections).Count;
         int udpCount = state.Connections.Count - tcpCount;
+        OuterSocketSnapshot outer = state.OuterSocketSnapshot;
 
         Console.WriteLine($"Mihomo 版本: {state.MihomoVersion}");
+        Console.WriteLine($"Mihomo PID: {mihomoProcessId}");
         Console.WriteLine($"代理/策略组数量: {state.ProxyCount}");
+        Console.WriteLine($"静态代理节点数量: {nodeScan.TotalNodes}");
+        Console.WriteLine($"静态配置文件数量: {nodeScan.TotalFiles}");
         Console.WriteLine($"活动连接总数: {state.ConnectionCount}");
         Console.WriteLine($"TCP 连接数: {tcpCount}");
         Console.WriteLine($"UDP 连接数: {udpCount}");
@@ -100,16 +118,95 @@ internal static class Program
         Console.WriteLine("Windows TCP Socket 状态分布:");
         foreach (KeyValuePair<string, int> stateCount in correlation.TcpStateCounts)
             Console.WriteLine($"  {stateCount.Key}: {stateCount.Value}");
-        Console.WriteLine($"四元组匹配成功: {correlation.Matched}");
-        Console.WriteLine($"仅源端点匹配（待核实）: {correlation.PartialMatches}");
-        Console.WriteLine($"未匹配: {correlation.NotMatched}");
-        Console.WriteLine($"存在歧义: {correlation.Ambiguous}");
+        Console.WriteLine($"内层四元组匹配成功: {correlation.Matched}");
+        Console.WriteLine($"内层仅源端点匹配（待核实）: {correlation.PartialMatches}");
+        Console.WriteLine($"内层未匹配: {correlation.NotMatched}");
+        Console.WriteLine($"内层存在歧义: {correlation.Ambiguous}");
         Console.WriteLine($"非 TCP 跳过: {correlation.NonTcpSkipped}");
+        Console.WriteLine($"外层 Runtime TCP 连接: {outer.RuntimeTcpConnectionCount}");
+        Console.WriteLine($"外层匹配 Runtime 连接: {outer.MatchedRuntimeConnectionCount}");
+        Console.WriteLine($"外层未匹配 Runtime 连接: {outer.UnmatchedRuntimeConnectionCount}");
+        Console.WriteLine($"外层节点无法解析: {outer.UnresolvedNodeConnectionCount}");
+        Console.WriteLine($"外层节点定义歧义: {outer.AmbiguousNodeCount}");
+        Console.WriteLine($"外层唯一 Socket: {outer.MatchedSocketCount}");
+        Console.WriteLine($"  ESTABLISHED: {outer.ActiveSocketCount}");
+        Console.WriteLine($"  SYN_SENT: {outer.PendingSocketCount}");
+        Console.WriteLine($"  CLOSE_WAIT: {outer.ClosingSocketCount}");
         Console.WriteLine($"累计上传: {state.UploadTotal}");
         Console.WriteLine($"累计下载: {state.DownloadTotal}");
         Console.WriteLine($"运行时数据: {Path.GetFullPath(outputPath)}");
 
+        foreach (string error in nodeScan.Errors)
+            Console.Error.WriteLine($"[WARN] 配置扫描: {error}");
+
         return 0;
+    }
+
+    private static uint ResolveMihomoProcessId(
+        string controller,
+        IReadOnlyCollection<WindowsTcpConnection> windowsSockets,
+        string? explicitProcessId)
+    {
+        if (!string.IsNullOrWhiteSpace(explicitProcessId))
+        {
+            if (uint.TryParse(explicitProcessId, out uint parsedProcessId) &&
+                parsedProcessId > 0)
+            {
+                return parsedProcessId;
+            }
+
+            throw new ArgumentException("--mihomo-pid 必须是有效的正整数 PID。");
+        }
+
+        if (!Uri.TryCreate(controller, UriKind.Absolute, out Uri? uri))
+            throw new ArgumentException("无法解析 Mihomo Controller 地址。");
+
+        bool isLocalhost = string.Equals(
+            uri.Host, "localhost", StringComparison.OrdinalIgnoreCase);
+
+        IPAddress? controllerAddress = null;
+        if (!isLocalhost &&
+            (!IPAddress.TryParse(uri.Host, out controllerAddress) ||
+             !IPAddress.IsLoopback(controllerAddress)))
+        {
+            throw new InvalidOperationException(
+                "自动识别 Mihomo PID 仅支持本机回环 Controller；远程 Controller 请使用 --mihomo-pid。");
+        }
+
+        int controllerPort = uri.IsDefaultPort
+            ? (uri.Scheme == Uri.UriSchemeHttps ? 443 : 80)
+            : uri.Port;
+
+        uint[] listenerProcessIds = windowsSockets
+            .Where(socket =>
+                socket.State == 2 &&
+                socket.LocalPort == controllerPort &&
+                socket.ProcessId > 0 &&
+                (IsWildcardAddress(socket.LocalAddress) ||
+                 (isLocalhost
+                     ? IPAddress.IsLoopback(socket.LocalAddress)
+                     : socket.LocalAddress.Equals(controllerAddress))))
+            .Select(socket => socket.ProcessId)
+            .Distinct()
+            .ToArray();
+
+        if (listenerProcessIds.Length == 1)
+            return listenerProcessIds[0];
+
+        if (listenerProcessIds.Length == 0)
+        {
+            throw new InvalidOperationException(
+                $"未找到监听 {uri.Host}:{controllerPort} 的本机 TCP 进程；请使用 --mihomo-pid 显式指定。");
+        }
+
+        throw new InvalidOperationException(
+            $"Controller 端口 {controllerPort} 对应多个监听 PID，请使用 --mihomo-pid 显式指定。");
+    }
+
+    private static bool IsWildcardAddress(IPAddress address)
+    {
+        return address.Equals(IPAddress.Any) ||
+            address.Equals(IPAddress.IPv6Any);
     }
 
     private static string ReadSecret()

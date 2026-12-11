@@ -22,7 +22,7 @@ public sealed class MihomoConnectionsResponse
 {
     [JsonPropertyName("connections")]
     public List<MihomoConnection> Connections { get; set; } = new();
-    public OuterSocketSnapshot? OuterSocketSnapshot { get; set; }
+    public OuterSocketSnapshot OuterSocketSnapshot { get; set; } = new();
 
     [JsonPropertyName("uploadTotal")]
     public long UploadTotal { get; set; }

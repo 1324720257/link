@@ -46,10 +46,10 @@ public static class MihomoSocketCorrelator
         IEnumerable<MihomoConnection> mihomoConnections,
         IReadOnlyCollection<WindowsTcpConnection> windowsConnections)
     {
-        // 保留所有 TCP 状态用于诊断；正式关联仍然只接受 ESTABLISHED。
+        // ESTABLISHED 和 CLOSE_WAIT 均允许参与关联；其他状态仅用于诊断。
         WindowsTcpConnection[] allSockets = windowsConnections.ToArray();
         WindowsTcpConnection[] eligibleSockets = allSockets
-            .Where(socket => socket.State == 5)
+            .Where(socket => socket.State == 5 || socket.State == 8)
             .ToArray();
 
         SocketCorrelationSummary summary = new()

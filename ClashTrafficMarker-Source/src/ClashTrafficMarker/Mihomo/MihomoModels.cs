@@ -22,7 +22,6 @@ public sealed class MihomoConnectionsResponse
 {
     [JsonPropertyName("connections")]
     public List<MihomoConnection> Connections { get; set; } = new();
-    public OuterSocketSnapshot OuterSocketSnapshot { get; set; } = new();
 
     [JsonPropertyName("uploadTotal")]
     public long UploadTotal { get; set; }
@@ -137,4 +136,5 @@ public sealed class MihomoRuntimeState
     public long DownloadTotal { get; set; }
     public Dictionary<string, JsonElement> Proxies { get; set; } = new();
     public List<MihomoConnection> Connections { get; set; } = new();
+    public OuterSocketSnapshot OuterSocketSnapshot { get; set; } = new();
 }

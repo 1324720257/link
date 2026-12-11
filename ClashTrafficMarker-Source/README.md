@@ -61,6 +61,7 @@ dotnet run --project .\src\ClashTrafficMarker -- --runtime --controller "http://
 
 - 首选四元组匹配：Mihomo `sourceIP:sourcePort` 对应 Windows Socket 的本地端点，Mihomo `inboundIP:inboundPort` 对应 Windows Socket 的远端端点。
 - 四元组完整匹配后，读取 Windows PID、进程名和可执行文件路径。
+- 目前允许 `ESTABLISHED` 和 `CLOSE_WAIT` 状态参与关联；关联结果中的 `TcpState` 保留 Windows 实际状态，不会将 `CLOSE_WAIT` 伪装成 `ESTABLISHED`。
 - 如果 Mihomo 未提供入站端点，只允许唯一的本地端点匹配，并标记为 `PartialMatch`，不计入完整匹配。
 - 入站端点存在但四元组不一致时，不会仅凭源端口猜测进程。
 - UDP 连接继续保留在运行时数据中，但本阶段跳过 Socket 关联。
@@ -73,7 +74,7 @@ dotnet run --project .\src\ClashTrafficMarker -- --runtime --controller "http://
 - `CandidateCount` / `CandidateTcpStates`：候选 Socket 数量及其 TCP 状态。
 - `Reason`：诊断原因，例如 `LocalEndpointNotFound`、`RemoteEndpointMismatch` 或 `TcpStateFiltered`。
 
-诊断会检查所有枚举到的 TCP 状态，但不会改变当前正式匹配策略：只有 `ESTABLISHED` 参与关联；其他状态仅用于解释未匹配原因。
+诊断会检查所有枚举到的 TCP 状态；目前只有 `ESTABLISHED` 和 `CLOSE_WAIT` 参与正式关联，其他状态仅用于解释未匹配原因。
 
 ## TCP/UDP 处理边界
 

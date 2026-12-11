@@ -126,6 +126,7 @@ internal static class Program
         Console.WriteLine($"外层 Runtime TCP 连接: {outer.RuntimeTcpConnectionCount}");
         Console.WriteLine($"外层匹配 Runtime 连接: {outer.MatchedRuntimeConnectionCount}");
         Console.WriteLine($"外层未匹配 Runtime 连接: {outer.UnmatchedRuntimeConnectionCount}");
+        Console.WriteLine($"外层 DIRECT 连接: {outer.DirectConnectionCount}");
         Console.WriteLine($"外层节点无法解析: {outer.UnresolvedNodeConnectionCount}");
         Console.WriteLine($"外层节点定义歧义: {outer.AmbiguousNodeCount}");
         Console.WriteLine($"外层唯一 Socket: {outer.MatchedSocketCount}");

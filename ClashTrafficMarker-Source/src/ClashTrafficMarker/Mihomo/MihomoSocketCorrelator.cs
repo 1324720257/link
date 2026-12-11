@@ -7,6 +7,15 @@ using ClashTrafficMarker.Windows;
 
 namespace ClashTrafficMarker.Mihomo;
 
+public sealed class WindowsSocketDiagnostic
+{
+    public bool LocalEndpointFound { get; set; }
+    public bool RemoteEndpointFound { get; set; }
+    public int CandidateCount { get; set; }
+    public List<string> CandidateTcpStates { get; set; } = new();
+    public string Reason { get; set; } = "";
+}
+
 public sealed class WindowsProcessAssociation
 {
     public string Status { get; set; } = "";
@@ -17,6 +26,7 @@ public sealed class WindowsProcessAssociation
     public string LocalEndpoint { get; set; } = "";
     public string RemoteEndpoint { get; set; } = "";
     public string TcpState { get; set; } = "";
+    public WindowsSocketDiagnostic? Diagnostic { get; set; }
 }
 
 public sealed class SocketCorrelationSummary
@@ -27,6 +37,7 @@ public sealed class SocketCorrelationSummary
     public int NotMatched { get; set; }
     public int Ambiguous { get; set; }
     public int NonTcpSkipped { get; set; }
+    public Dictionary<string, int> TcpStateCounts { get; set; } = new();
 }
 
 public static class MihomoSocketCorrelator
@@ -35,11 +46,19 @@ public static class MihomoSocketCorrelator
         IEnumerable<MihomoConnection> mihomoConnections,
         IReadOnlyCollection<WindowsTcpConnection> windowsConnections)
     {
-        // 只关联 ESTABLISHED，避免把 TIME_WAIT 等残留项归属给错误进程。
-        WindowsTcpConnection[] sockets = windowsConnections
+        // 保留所有 TCP 状态用于诊断；正式关联仍然只接受 ESTABLISHED。
+        WindowsTcpConnection[] allSockets = windowsConnections.ToArray();
+        WindowsTcpConnection[] eligibleSockets = allSockets
             .Where(socket => socket.State == 5)
             .ToArray();
-        SocketCorrelationSummary summary = new();
+
+        SocketCorrelationSummary summary = new()
+        {
+            TcpStateCounts = allSockets
+                .GroupBy(socket => socket.StateName)
+                .OrderBy(group => group.Key, StringComparer.Ordinal)
+                .ToDictionary(group => group.Key, group => group.Count())
+        };
 
         foreach (MihomoConnection connection in mihomoConnections)
         {
@@ -56,7 +75,8 @@ public static class MihomoSocketCorrelator
             }
 
             summary.TcpConnections++;
-            connection.WindowsAssociation = AssociateOne(metadata, sockets);
+            connection.WindowsAssociation = AssociateOne(
+                metadata, allSockets, eligibleSockets);
 
             switch (connection.WindowsAssociation.Status)
             {
@@ -80,7 +100,8 @@ public static class MihomoSocketCorrelator
 
     private static WindowsProcessAssociation AssociateOne(
         MihomoConnectionMetadata metadata,
-        IReadOnlyCollection<WindowsTcpConnection> sockets)
+        IReadOnlyCollection<WindowsTcpConnection> allSockets,
+        IReadOnlyCollection<WindowsTcpConnection> eligibleSockets)
     {
         if (!TryParseEndpoint(
                 metadata.SourceIp, metadata.SourcePort,
@@ -89,7 +110,13 @@ public static class MihomoSocketCorrelator
             return new WindowsProcessAssociation { Status = "InvalidSourceEndpoint" };
         }
 
-        WindowsTcpConnection[] localMatches = sockets
+        WindowsTcpConnection[] allLocalMatches = allSockets
+            .Where(socket =>
+                AddressEquals(socket.LocalAddress, sourceAddress) &&
+                socket.LocalPort == sourcePort)
+            .ToArray();
+
+        WindowsTcpConnection[] eligibleLocalMatches = eligibleSockets
             .Where(socket =>
                 AddressEquals(socket.LocalAddress, sourceAddress) &&
                 socket.LocalPort == sourcePort)
@@ -107,31 +134,108 @@ public static class MihomoSocketCorrelator
                 return new WindowsProcessAssociation { Status = "InvalidInboundEndpoint" };
             }
 
-            WindowsTcpConnection[] exactMatches = localMatches
+            WindowsTcpConnection[] allExactMatches = allLocalMatches
                 .Where(socket =>
                     AddressEquals(socket.RemoteAddress, inboundAddress) &&
                     socket.RemotePort == inboundPort)
                 .ToArray();
 
-            if (exactMatches.Length == 1)
-                return BuildAssociation(exactMatches[0], "Matched", "FourTuple");
+            WindowsTcpConnection[] eligibleExactMatches = eligibleLocalMatches
+                .Where(socket =>
+                    AddressEquals(socket.RemoteAddress, inboundAddress) &&
+                    socket.RemotePort == inboundPort)
+                .ToArray();
 
-            if (exactMatches.Length > 1)
-                return new WindowsProcessAssociation { Status = "Ambiguous" };
+            if (eligibleExactMatches.Length == 1)
+                return BuildAssociation(eligibleExactMatches[0], "Matched", "FourTuple");
 
-            // 入站端点已提供但四元组不一致时，不用源端口单独推断 PID。
+            if (eligibleExactMatches.Length > 1)
+            {
+                return new WindowsProcessAssociation
+                {
+                    Status = "Ambiguous",
+                    Diagnostic = CreateDiagnostic(
+                        allLocalMatches, allExactMatches,
+                        "MultipleEligibleFourTupleCandidates")
+                };
+            }
+
+            if (allExactMatches.Length > 0)
+            {
+                return new WindowsProcessAssociation
+                {
+                    Status = "NotFound",
+                    Diagnostic = CreateDiagnostic(
+                        allLocalMatches, allExactMatches,
+                        "TcpStateFiltered")
+                };
+            }
+
+            if (allLocalMatches.Length > 0)
+            {
+                return new WindowsProcessAssociation
+                {
+                    Status = "EndpointMismatch",
+                    Diagnostic = CreateDiagnostic(
+                        allLocalMatches, Array.Empty<WindowsTcpConnection>(),
+                        "RemoteEndpointMismatch")
+                };
+            }
+
             return new WindowsProcessAssociation
             {
-                Status = localMatches.Length > 0 ? "EndpointMismatch" : "NotFound"
+                Status = "NotFound",
+                Diagnostic = CreateDiagnostic(
+                    Array.Empty<WindowsTcpConnection>(),
+                    Array.Empty<WindowsTcpConnection>(),
+                    "LocalEndpointNotFound")
             };
         }
 
-        if (localMatches.Length == 1)
-            return BuildAssociation(localMatches[0], "PartialMatch", "LocalEndpointOnly");
+        if (eligibleLocalMatches.Length == 1)
+            return BuildAssociation(eligibleLocalMatches[0], "PartialMatch", "LocalEndpointOnly");
+
+        if (eligibleLocalMatches.Length > 1)
+        {
+            return new WindowsProcessAssociation
+            {
+                Status = "Ambiguous",
+                Diagnostic = CreateDiagnostic(
+                    allLocalMatches, eligibleLocalMatches,
+                    "MultipleEligibleLocalEndpointCandidates")
+            };
+        }
 
         return new WindowsProcessAssociation
         {
-            Status = localMatches.Length > 1 ? "Ambiguous" : "NotFound"
+            Status = allLocalMatches.Length > 0 ? "NotFound" : "NotFound",
+            Diagnostic = CreateDiagnostic(
+                allLocalMatches,
+                Array.Empty<WindowsTcpConnection>(),
+                allLocalMatches.Length > 0 ? "TcpStateFiltered" : "LocalEndpointNotFound")
+        };
+    }
+
+    private static WindowsSocketDiagnostic CreateDiagnostic(
+        IReadOnlyCollection<WindowsTcpConnection> localCandidates,
+        IReadOnlyCollection<WindowsTcpConnection> matchingCandidates,
+        string reason)
+    {
+        IEnumerable<WindowsTcpConnection> states = matchingCandidates.Count > 0
+            ? matchingCandidates
+            : localCandidates;
+
+        return new WindowsSocketDiagnostic
+        {
+            LocalEndpointFound = localCandidates.Count > 0,
+            RemoteEndpointFound = matchingCandidates.Count > 0,
+            CandidateCount = states.Count(),
+            CandidateTcpStates = states
+                .Select(socket => socket.StateName)
+                .Distinct(StringComparer.Ordinal)
+                .OrderBy(state => state, StringComparer.Ordinal)
+                .ToList(),
+            Reason = reason
         };
     }
 

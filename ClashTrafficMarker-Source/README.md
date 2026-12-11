@@ -67,6 +67,14 @@ dotnet run --project .\src\ClashTrafficMarker -- --runtime --controller "http://
 
 关联结果写入每条连接的 `WindowsAssociation` 字段。匹配状态包括 `Matched`、`PartialMatch`、`NotFound`、`EndpointMismatch` 和 `Ambiguous`。
 
+为排查偶发未匹配，程序同时统计 Windows TCP Socket 的状态分布，并在未匹配/端点不一致的连接中写入 `WindowsAssociation.Diagnostic`：
+
+- `LocalEndpointFound` / `RemoteEndpointFound`：是否找到对应本地端点/完整远端端点。
+- `CandidateCount` / `CandidateTcpStates`：候选 Socket 数量及其 TCP 状态。
+- `Reason`：诊断原因，例如 `LocalEndpointNotFound`、`RemoteEndpointMismatch` 或 `TcpStateFiltered`。
+
+诊断会检查所有枚举到的 TCP 状态，但不会改变当前正式匹配策略：只有 `ESTABLISHED` 参与关联；其他状态仅用于解释未匹配原因。
+
 ## TCP/UDP 处理边界
 
 - 连接采集阶段同时保留 TCP 和 UDP，不因协议类型过滤连接。

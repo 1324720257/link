@@ -14,7 +14,8 @@ public sealed class OuterProxySocket
     public string TcpState { get; set; } = "";
     public bool IsActive { get; set; }
     public bool IsPending { get; set; }
-    public int RuntimeConnectionCount { get; set; }
+    // Count of Runtime connections sharing this remote endpoint; not an exact socket-to-connection mapping.
+    public int CandidateRuntimeConnectionCount { get; set; }
     public List<string> NodeNames { get; set; } = new();
     public List<string> NodeIds { get; set; } = new();
     public List<string> Servers { get; set; } = new();
@@ -164,7 +165,7 @@ public static class OuterSocketCorrelator
                     matchedSockets.Add(key, result);
                 }
 
-                result.RuntimeConnectionCount++;
+                result.CandidateRuntimeConnectionCount++;
                 AddDistinct(result.NodeNames, proxyNode.Name);
                 AddDistinct(result.NodeIds, proxyNode.NodeId);
                 AddDistinct(result.Servers, proxyNode.Server);

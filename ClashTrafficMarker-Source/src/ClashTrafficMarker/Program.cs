@@ -97,6 +97,9 @@ internal static class Program
         Console.WriteLine($"TCP 连接数: {tcpCount}");
         Console.WriteLine($"UDP 连接数: {udpCount}");
         Console.WriteLine($"Windows TCP Socket 数量: {windowsSockets.Count}");
+        Console.WriteLine("Windows TCP Socket 状态分布:");
+        foreach (KeyValuePair<string, int> stateCount in correlation.TcpStateCounts)
+            Console.WriteLine($"  {stateCount.Key}: {stateCount.Value}");
         Console.WriteLine($"四元组匹配成功: {correlation.Matched}");
         Console.WriteLine($"仅源端点匹配（待核实）: {correlation.PartialMatches}");
         Console.WriteLine($"未匹配: {correlation.NotMatched}");

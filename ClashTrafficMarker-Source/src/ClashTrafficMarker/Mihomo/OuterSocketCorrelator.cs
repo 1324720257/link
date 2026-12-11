@@ -29,6 +29,7 @@ public sealed class OuterSocketSnapshot
     public int MatchedRuntimeConnectionCount { get; set; }
     public int UnmatchedRuntimeConnectionCount { get; set; }
     public int UnresolvedNodeConnectionCount { get; set; }
+    public int DirectConnectionCount { get; set; }
     public int AmbiguousNodeCount { get; set; }
     public int MatchedSocketCount { get; set; }
     public int ActiveSocketCount { get; set; }
@@ -93,7 +94,16 @@ public static class OuterSocketCorrelator
 
             if (chainNodes.Count == 0)
             {
-                snapshot.UnresolvedNodeConnectionCount++;
+                if (connection.Chains.Any(chain => string.Equals(
+                        chain, "DIRECT", StringComparison.OrdinalIgnoreCase)))
+                {
+                    snapshot.DirectConnectionCount++;
+                }
+                else
+                {
+                    snapshot.UnresolvedNodeConnectionCount++;
+                }
+
                 continue;
             }
 

@@ -157,25 +157,56 @@ public sealed class WinDivertSocketMonitor : IDisposable
                 ? "CONNECT"
                 : "CLOSE",
             Protocol = protocol,
-            LocalAddress = NormalizeAddress(new IPAddress(localBytes)),
+            LocalAddress = ParseSocketAddress(localBytes),
             LocalPort = localPort,
-            RemoteAddress = NormalizeAddress(new IPAddress(remoteBytes)),
+            RemoteAddress = ParseSocketAddress(remoteBytes),
             RemotePort = remotePort
         };
     }
 
-    private static int ReadNetworkPort(IntPtr address, int offset)
+    // WinDivert SOCKET IPv4 addresses use the same packed representation as FLOW:
+    // a little-endian UINT32 followed by the 0xFFFF marker and zero padding.
+    private static IPAddress ParseSocketAddress(byte[] rawBytes)
     {
-        byte[] bytes = new byte[2];
-        Marshal.Copy(IntPtr.Add(address, offset), bytes, 0, 2);
-        return BinaryPrimitives.ReadUInt16BigEndian(bytes);
-    }
+        bool isIPv4 =
+            rawBytes[4] == 0xFF &&
+            rawBytes[5] == 0xFF &&
+            rawBytes[6] == 0x00 &&
+            rawBytes[7] == 0x00 &&
+            rawBytes[8] == 0x00 &&
+            rawBytes[9] == 0x00 &&
+            rawBytes[10] == 0x00 &&
+            rawBytes[11] == 0x00 &&
+            rawBytes[12] == 0x00 &&
+            rawBytes[13] == 0x00 &&
+            rawBytes[14] == 0x00 &&
+            rawBytes[15] == 0x00;
 
-    private static IPAddress NormalizeAddress(IPAddress address)
-    {
+        if (isIPv4)
+        {
+            return new IPAddress(new byte[]
+            {
+                rawBytes[3],
+                rawBytes[2],
+                rawBytes[1],
+                rawBytes[0]
+            });
+        }
+
+        byte[] networkBytes = (byte[])rawBytes.Clone();
+        for (int i = 0; i < networkBytes.Length; i += 4)
+            Array.Reverse(networkBytes, i, 4);
+
+        IPAddress address = new IPAddress(networkBytes);
         return address.IsIPv4MappedToIPv6
             ? address.MapToIPv4()
             : address;
+    }
+
+    // WinDivert SOCKET ports are UINT16 values in host byte order.
+    private static int ReadHostPort(IntPtr address, int offset)
+    {
+        return unchecked((ushort)Marshal.ReadInt16(address, offset));
     }
 
     private void ShutdownReceive()

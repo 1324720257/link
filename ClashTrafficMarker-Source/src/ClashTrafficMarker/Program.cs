@@ -14,6 +14,9 @@ internal static class Program
     {
         try
         {
+            if (HasFlag(args, "--flow-monitor"))
+                return await RunFlowMonitorModeAsync(args);
+
             if (HasFlag(args, "--socket-monitor"))
                 return await RunSocketMonitorModeAsync(args);
 
@@ -146,6 +149,46 @@ internal static class Program
         return 0;
     }
 
+
+    private static async Task<int> RunFlowMonitorModeAsync(string[] args)
+    {
+        string? processIdText = GetOption(args, "--mihomo-pid");
+        if (!uint.TryParse(processIdText, out uint processId) || processId == 0)
+            throw new ArgumentException("--flow-monitor 必须同时指定有效的 --mihomo-pid。");
+
+        using CancellationTokenSource cts = new();
+        ConsoleCancelEventHandler cancelHandler = (_, eventArgs) =>
+        {
+            eventArgs.Cancel = true;
+            cts.Cancel();
+        };
+
+        Console.CancelKeyPress += cancelHandler;
+
+        try
+        {
+            using WinDivertFlowMonitor monitor = new(processId);
+            Console.WriteLine($"开始被动监听 Mihomo TCP FLOW ESTABLISHED/DELETED 事件，PID={processId}。");
+            Console.WriteLine("FLOW 层事件不可阻断、不可注入；按 Ctrl+C 退出。");
+
+            await monitor.RunAsync(flowEvent =>
+            {
+                Console.WriteLine(
+                    $"{flowEvent.ObservedAtUtc:O} {flowEvent.EventType} " +
+                    $"PID={flowEvent.ProcessId} Endpoint={flowEvent.EndpointId} " +
+                    $"Parent={flowEvent.ParentEndpointId} " +
+                    $"{flowEvent.LocalAddress}:{flowEvent.LocalPort} -> " +
+                    $"{flowEvent.RemoteAddress}:{flowEvent.RemotePort} " +
+                    $"Protocol={flowEvent.Protocol} QPC={flowEvent.NativeTimestampQpc}");
+            }, cts.Token);
+        }
+        finally
+        {
+            Console.CancelKeyPress -= cancelHandler;
+        }
+
+        return 0;
+    }
 
     private static async Task<int> RunSocketMonitorModeAsync(string[] args)
     {

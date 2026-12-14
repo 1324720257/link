@@ -6,6 +6,7 @@ namespace ClashTrafficMarker.Windows;
 
 internal static class WinDivertNative
 {
+    internal const byte LayerNetwork = 0;
     internal const byte LayerFlow = 2;
     internal const byte LayerSocket = 3;
     internal const byte EventFlowEstablished = 1;

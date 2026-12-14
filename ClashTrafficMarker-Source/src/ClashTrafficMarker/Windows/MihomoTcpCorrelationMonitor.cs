@@ -148,8 +148,7 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
             bool socketMatched = _socketConnections.ContainsKey(key);
             bool flowMatched = _flowConnections.ContainsKey(key);
 
-            if (!socketMatched)
-                _pendingSyns[key] = networkEvent;
+            _pendingSyns[key] = networkEvent;
 
             string correlation = socketMatched
                 ? "MATCH_SOCKET"

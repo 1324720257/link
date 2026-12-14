@@ -27,8 +27,9 @@ public sealed class WinDivertNetworkMonitor : IDisposable
 
     public WinDivertNetworkMonitor()
     {
-        const string filter =
-            "outbound and ip and tcp and tcp.Syn and !tcp.Ack";
+        // Diagnostic mode: capture all outbound IPv4 TCP packets, then classify
+        // valid TCP packets and initial SYNs in user mode.
+        const string filter = "outbound and ip and tcp";
 
         _handle = WinDivertNative.Open(
             filter,
@@ -83,6 +84,11 @@ public sealed class WinDivertNetworkMonitor : IDisposable
         IntPtr receivedLength = Marshal.AllocHGlobal(sizeof(uint));
         IntPtr address = Marshal.AllocHGlobal(WinDivertNative.AddressSize);
 
+        long receivedPacketCount = 0;
+        long parsedTcpCount = 0;
+        long initialSynCount = 0;
+        long parseFailureCount = 0;
+
         try
         {
             while (!cancellationToken.IsCancellationRequested)
@@ -112,38 +118,77 @@ public sealed class WinDivertNetworkMonitor : IDisposable
                 if (length == 0 || length > MaxPacketSize)
                     continue;
 
+                receivedPacketCount++;
+
                 byte[] packetBytes = new byte[(int)length];
                 Marshal.Copy(packet, packetBytes, 0, (int)length);
 
-                WinDivertNetworkEvent? networkEvent =
-                    ParseIPv4TcpSyn(packetBytes, Marshal.ReadInt64(address, 0));
+                bool isInitialSyn;
+                WinDivertNetworkEvent? networkEvent;
+                bool parsedTcp = TryParseIPv4Tcp(
+                    packetBytes,
+                    Marshal.ReadInt64(address, 0),
+                    out networkEvent,
+                    out isInitialSyn);
 
-                if (networkEvent is not null)
-                    onEvent(networkEvent);
+                if (parsedTcp)
+                {
+                    parsedTcpCount++;
+
+                    if (isInitialSyn && networkEvent is not null)
+                    {
+                        initialSynCount++;
+                        onEvent(networkEvent);
+                    }
+                }
+                else
+                {
+                    parseFailureCount++;
+                }
+
+                if ((receivedPacketCount % 256) == 0)
+                {
+                    Console.WriteLine(
+                        $"NETWORK_DIAG packets={receivedPacketCount} " +
+                        $"parsedTcp={parsedTcpCount} initialSyn={initialSynCount} " +
+                        $"parseFailure={parseFailureCount}");
+                }
             }
         }
         finally
         {
+            Console.WriteLine(
+                $"NETWORK_DIAG_FINAL packets={receivedPacketCount} " +
+                $"parsedTcp={parsedTcpCount} initialSyn={initialSynCount} " +
+                $"parseFailure={parseFailureCount}");
+
             Marshal.FreeHGlobal(packet);
             Marshal.FreeHGlobal(receivedLength);
             Marshal.FreeHGlobal(address);
         }
     }
 
-    private static WinDivertNetworkEvent? ParseIPv4TcpSyn(byte[] packet, long timestampQpc)
+    private static bool TryParseIPv4Tcp(
+        byte[] packet,
+        long timestampQpc,
+        out WinDivertNetworkEvent? networkEvent,
+        out bool isInitialSyn)
     {
+        networkEvent = null;
+        isInitialSyn = false;
+
         if (packet.Length < 40)
-            return null;
+            return false;
 
         if ((packet[0] >> 4) != 4)
-            return null;
+            return false;
 
         int ipHeaderLength = (packet[0] & 0x0F) * 4;
         if (ipHeaderLength < 20 || packet.Length < ipHeaderLength + 20)
-            return null;
+            return false;
 
         if (packet[9] != 6)
-            return null;
+            return false;
 
         int totalLength = BinaryPrimitives.ReadUInt16BigEndian(
             packet.AsSpan(2, 2));
@@ -151,14 +196,14 @@ public sealed class WinDivertNetworkMonitor : IDisposable
         if (totalLength < ipHeaderLength + 20 ||
             totalLength > packet.Length)
         {
-            return null;
+            return false;
         }
 
         ushort fragment = BinaryPrimitives.ReadUInt16BigEndian(
             packet.AsSpan(6, 2));
 
         if ((fragment & 0x1FFF) != 0)
-            return null;
+            return false;
 
         int tcpOffset = ipHeaderLength;
         int tcpHeaderLength = (packet[tcpOffset + 12] >> 4) * 4;
@@ -166,7 +211,7 @@ public sealed class WinDivertNetworkMonitor : IDisposable
         if (tcpHeaderLength < 20 ||
             totalLength < tcpOffset + tcpHeaderLength)
         {
-            return null;
+            return false;
         }
 
         byte tcpFlags = packet[tcpOffset + 13];
@@ -174,7 +219,9 @@ public sealed class WinDivertNetworkMonitor : IDisposable
         bool ack = (tcpFlags & 0x10) != 0;
 
         if (!syn || ack)
-            return null;
+            return true;
+
+        isInitialSyn = true;
 
         int optionsLength = tcpHeaderLength - 20;
         string optionsHex = optionsLength > 0
@@ -182,7 +229,7 @@ public sealed class WinDivertNetworkMonitor : IDisposable
                 packet.AsSpan(tcpOffset + 20, optionsLength))
             : "";
 
-        return new WinDivertNetworkEvent
+        networkEvent = new WinDivertNetworkEvent
         {
             CapturedAtUtc = DateTimeOffset.UtcNow,
             NativeTimestampQpc = timestampQpc,
@@ -196,6 +243,8 @@ public sealed class WinDivertNetworkMonitor : IDisposable
             TcpHeaderLength = tcpHeaderLength,
             TcpOptionsHex = optionsHex
         };
+
+        return true;
     }
 
     private void ShutdownReceive()

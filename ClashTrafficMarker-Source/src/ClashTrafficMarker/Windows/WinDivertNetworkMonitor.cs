@@ -7,6 +7,7 @@ namespace ClashTrafficMarker.Windows;
 public sealed class WinDivertNetworkEvent
 {
     public DateTimeOffset CapturedAtUtc { get; init; }
+    public long NativeTimestampQpc { get; init; }
     public IPAddress SourceAddress { get; init; } = IPAddress.None;
     public int SourcePort { get; init; }
     public IPAddress DestinationAddress { get; init; } = IPAddress.None;
@@ -115,7 +116,7 @@ public sealed class WinDivertNetworkMonitor : IDisposable
                 Marshal.Copy(packet, packetBytes, 0, (int)length);
 
                 WinDivertNetworkEvent? networkEvent =
-                    ParseIPv4TcpSyn(packetBytes);
+                    ParseIPv4TcpSyn(packetBytes, Marshal.ReadInt64(address, 0));
 
                 if (networkEvent is not null)
                     onEvent(networkEvent);
@@ -129,7 +130,7 @@ public sealed class WinDivertNetworkMonitor : IDisposable
         }
     }
 
-    private static WinDivertNetworkEvent? ParseIPv4TcpSyn(byte[] packet)
+    private static WinDivertNetworkEvent? ParseIPv4TcpSyn(byte[] packet, long timestampQpc)
     {
         if (packet.Length < 40)
             return null;
@@ -184,6 +185,7 @@ public sealed class WinDivertNetworkMonitor : IDisposable
         return new WinDivertNetworkEvent
         {
             CapturedAtUtc = DateTimeOffset.UtcNow,
+            NativeTimestampQpc = timestampQpc,
             SourceAddress = new IPAddress(packet.AsSpan(12, 4)),
             SourcePort = BinaryPrimitives.ReadUInt16BigEndian(
                 packet.AsSpan(tcpOffset, 2)),

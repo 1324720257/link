@@ -1,4 +1,3 @@
-using System.Buffers.Binary;
 using System.Net;
 using System.Runtime.InteropServices;
 
@@ -142,8 +141,8 @@ public sealed class WinDivertFlowMonitor : IDisposable
         Marshal.Copy(IntPtr.Add(address, flowOffset + 20), localBytes, 0, 16);
         Marshal.Copy(IntPtr.Add(address, flowOffset + 36), remoteBytes, 0, 16);
 
-        int localPort = ReadNetworkPort(address, flowOffset + 52);
-        int remotePort = ReadNetworkPort(address, flowOffset + 54);
+        int localPort = ReadHostPort(address, flowOffset + 52);
+        int remotePort = ReadHostPort(address, flowOffset + 54);
         byte protocol = Marshal.ReadByte(address, flowOffset + 56);
 
         return new WinDivertFlowEvent
@@ -157,18 +156,27 @@ public sealed class WinDivertFlowMonitor : IDisposable
                 ? "ESTABLISHED"
                 : "DELETED",
             Protocol = protocol,
-            LocalAddress = NormalizeAddress(new IPAddress(localBytes)),
+            LocalAddress = NormalizeAddress(new IPAddress(ToNetworkAddressBytes(localBytes))),
             LocalPort = localPort,
-            RemoteAddress = NormalizeAddress(new IPAddress(remoteBytes)),
+            RemoteAddress = NormalizeAddress(new IPAddress(ToNetworkAddressBytes(remoteBytes))),
             RemotePort = remotePort
         };
     }
 
-    private static int ReadNetworkPort(IntPtr address, int offset)
+    // WinDivert stores each IPv6 address as four UINT32 values in host byte order.
+    // IPAddress(byte[]) expects network byte order, so reverse each 32-bit word.
+    private static byte[] ToNetworkAddressBytes(byte[] hostBytes)
     {
-        byte[] bytes = new byte[2];
-        Marshal.Copy(IntPtr.Add(address, offset), bytes, 0, 2);
-        return BinaryPrimitives.ReadUInt16BigEndian(bytes);
+        for (int i = 0; i < hostBytes.Length; i += 4)
+            Array.Reverse(hostBytes, i, 4);
+
+        return hostBytes;
+    }
+
+    // FLOW ports are UINT16 values in host byte order, not network byte order.
+    private static int ReadHostPort(IntPtr address, int offset)
+    {
+        return unchecked((ushort)Marshal.ReadInt16(address, offset));
     }
 
     private static IPAddress NormalizeAddress(IPAddress address)

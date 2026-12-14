@@ -14,6 +14,9 @@ internal static class Program
     {
         try
         {
+            if (HasFlag(args, "--socket-monitor"))
+                return await RunSocketMonitorModeAsync(args);
+
             if (HasFlag(args, "--runtime"))
                 return await RunRuntimeModeAsync(args);
 
@@ -139,6 +142,47 @@ internal static class Program
 
         foreach (string error in nodeScan.Errors)
             Console.Error.WriteLine($"[WARN] 配置扫描: {error}");
+
+        return 0;
+    }
+
+
+    private static async Task<int> RunSocketMonitorModeAsync(string[] args)
+    {
+        string? processIdText = GetOption(args, "--mihomo-pid");
+        if (!uint.TryParse(processIdText, out uint processId) || processId == 0)
+            throw new ArgumentException("--socket-monitor 必须同时指定有效的 --mihomo-pid。");
+
+        using CancellationTokenSource cts = new();
+        ConsoleCancelEventHandler cancelHandler = (_, eventArgs) =>
+        {
+            eventArgs.Cancel = true;
+            cts.Cancel();
+        };
+
+        Console.CancelKeyPress += cancelHandler;
+
+        try
+        {
+            using WinDivertSocketMonitor monitor = new(processId);
+            Console.WriteLine($"开始监听 Mihomo TCP SOCKET CONNECT/CLOSE 事件，PID={processId}。");
+            Console.WriteLine("当前仅接收事件，不修改报文；按 Ctrl+C 退出。");
+
+            await monitor.RunAsync(socketEvent =>
+            {
+                Console.WriteLine(
+                    $"{socketEvent.CapturedAtUtc:O} {socketEvent.EventType} " +
+                    $"PID={socketEvent.ProcessId} Endpoint={socketEvent.EndpointId} " +
+                    $"Parent={socketEvent.ParentEndpointId} " +
+                    $"{socketEvent.LocalAddress}:{socketEvent.LocalPort} -> " +
+                    $"{socketEvent.RemoteAddress}:{socketEvent.RemotePort} " +
+                    $"Protocol={socketEvent.Protocol} QPC={socketEvent.NativeTimestampQpc}");
+            }, cts.Token);
+        }
+        finally
+        {
+            Console.CancelKeyPress -= cancelHandler;
+        }
 
         return 0;
     }

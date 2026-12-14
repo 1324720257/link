@@ -156,11 +156,43 @@ public sealed class WinDivertFlowMonitor : IDisposable
                 ? "ESTABLISHED"
                 : "DELETED",
             Protocol = protocol,
-            LocalAddress = NormalizeAddress(new IPAddress(ToNetworkAddressBytes(localBytes))),
+            LocalAddress = ParseFlowAddress(localBytes),
             LocalPort = localPort,
-            RemoteAddress = NormalizeAddress(new IPAddress(ToNetworkAddressBytes(remoteBytes))),
+            RemoteAddress = ParseFlowAddress(remoteBytes),
             RemotePort = remotePort
         };
+    }
+
+    // WinDivert FLOW IPv4 addresses use a little-endian UINT32 followed by
+    // the 0xFFFF marker and zero padding. IPv6 addresses use four host-order UINT32s.
+    private static IPAddress ParseFlowAddress(byte[] rawBytes)
+    {
+        bool isIPv4 =
+            rawBytes[4] == 0xFF &&
+            rawBytes[5] == 0xFF &&
+            rawBytes[6] == 0x00 &&
+            rawBytes[7] == 0x00 &&
+            rawBytes[8] == 0x00 &&
+            rawBytes[9] == 0x00 &&
+            rawBytes[10] == 0x00 &&
+            rawBytes[11] == 0x00 &&
+            rawBytes[12] == 0x00 &&
+            rawBytes[13] == 0x00 &&
+            rawBytes[14] == 0x00 &&
+            rawBytes[15] == 0x00;
+
+        if (isIPv4)
+        {
+            return new IPAddress(new byte[]
+            {
+                rawBytes[3],
+                rawBytes[2],
+                rawBytes[1],
+                rawBytes[0]
+            });
+        }
+
+        return NormalizeAddress(new IPAddress(ToNetworkAddressBytes(rawBytes)));
     }
 
     // WinDivert stores each IPv6 address as four UINT32 values in host byte order.

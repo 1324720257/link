@@ -54,7 +54,7 @@ internal static class WinDivertNative
 
 internal sealed class SafeWinDivertHandle : SafeHandleZeroOrMinusOneIsInvalid
 {
-    private SafeWinDivertHandle() : base(true)
+    public SafeWinDivertHandle() : base(true)
     {
     }
 

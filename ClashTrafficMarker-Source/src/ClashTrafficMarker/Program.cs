@@ -20,6 +20,9 @@ internal static class Program
             if (HasFlag(args, "--network-monitor"))
                 return await RunNetworkMonitorModeAsync();
 
+            if (HasFlag(args, "--correlation-monitor"))
+                return await RunCorrelationMonitorModeAsync(args);
+
             if (HasFlag(args, "--socket-monitor"))
                 return await RunSocketMonitorModeAsync(args);
 
@@ -152,6 +155,42 @@ internal static class Program
         return 0;
     }
 
+
+    private static async Task<int> RunCorrelationMonitorModeAsync(string[] args)
+    {
+        string? processIdText = GetOption(args, "--mihomo-pid");
+        if (!uint.TryParse(processIdText, out uint processId) || processId == 0)
+            throw new ArgumentException("--correlation-monitor 必须同时指定有效的 --mihomo-pid。");
+
+        using CancellationTokenSource cts = new();
+
+        ConsoleCancelEventHandler cancelHandler = (_, eventArgs) =>
+        {
+            eventArgs.Cancel = true;
+            cts.Cancel();
+        };
+
+        Console.CancelKeyPress += cancelHandler;
+
+        try
+        {
+            using MihomoTcpCorrelationMonitor monitor = new(processId);
+
+            Console.WriteLine($"启动 Mihomo TCP SOCKET/FLOW + NETWORK SYN 关联监控，PID={processId}。");
+            Console.WriteLine("NETWORK 只被动捕获；本模式不阻断、不修改、不注入报文。");
+            Console.WriteLine("MATCH_SOCKET 表示 SYN 到达时已存在对应 SOCKET CONNECT 记录。");
+            Console.WriteLine("MATCH_LATE_SOCKET 表示 SYN 先被捕获，不能证明可在 SYN 前决策。");
+            Console.WriteLine("按 Ctrl+C 退出。");
+
+            await monitor.RunAsync(cts.Token);
+        }
+        finally
+        {
+            Console.CancelKeyPress -= cancelHandler;
+        }
+
+        return 0;
+    }
 
     private static async Task<int> RunNetworkMonitorModeAsync()
     {

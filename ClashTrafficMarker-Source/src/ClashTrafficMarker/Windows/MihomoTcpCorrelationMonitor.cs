@@ -13,6 +13,7 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
     private readonly WinDivertNetworkMonitor _networkMonitor;
     private readonly object _gate = new();
     private readonly Dictionary<TcpFlowKey, DateTimeOffset> _socketConnections = new();
+    private readonly Dictionary<TcpFlowKey, long> _socketConnectionQpc = new();
     private readonly Dictionary<TcpFlowKey, DateTimeOffset> _flowConnections = new();
     private readonly Dictionary<TcpFlowKey, WinDivertNetworkEvent> _pendingSyns = new();
     private int _disposed;
@@ -68,14 +69,23 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
             if (socketEvent.EventType == "CONNECT")
             {
                 _socketConnections[key] = socketEvent.CapturedAtUtc;
+                _socketConnectionQpc[key] = socketEvent.NativeTimestampQpc;
 
                 if (_pendingSyns.TryGetValue(key, out WinDivertNetworkEvent? pending))
                 {
+                    bool socketPrecedesSyn =
+                        socketEvent.NativeTimestampQpc > 0 &&
+                        pending.NativeTimestampQpc > 0 &&
+                        socketEvent.NativeTimestampQpc <= pending.NativeTimestampQpc;
+                    string matchType = socketPrecedesSyn
+                        ? "MATCH_SOCKET_PRE_SYN"
+                        : "MATCH_LATE_SOCKET";
+
                     Console.WriteLine(
-                        $"{socketEvent.CapturedAtUtc:O} MATCH_LATE_SOCKET " +
+                        $"{socketEvent.CapturedAtUtc:O} {matchType} " +
                         $"PID={_processId} {FormatKey(key)} " +
-                        $"SYN={pending.CapturedAtUtc:O} " +
-                        "说明 SOCKET CONNECT 到达时 SYN 已被捕获；不能据此证明可在 SYN 前决策。");
+                        $"SOCKET_QPC={socketEvent.NativeTimestampQpc} " +
+                        $"NET_QPC={pending.NativeTimestampQpc}");
                 }
                 else
                 {
@@ -88,6 +98,7 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
             else if (socketEvent.EventType == "CLOSE")
             {
                 _socketConnections.Remove(key);
+                _socketConnectionQpc.Remove(key);
                 Console.WriteLine(
                     $"{socketEvent.CapturedAtUtc:O} SOCKET_CLOSE " +
                     $"PID={_processId} {FormatKey(key)}");
@@ -147,14 +158,22 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
 
             bool socketMatched = _socketConnections.ContainsKey(key);
             bool flowMatched = _flowConnections.ContainsKey(key);
+            bool socketPrecedesSyn =
+                socketMatched &&
+                _socketConnectionQpc.TryGetValue(key, out long socketQpc) &&
+                socketQpc > 0 &&
+                networkEvent.NativeTimestampQpc > 0 &&
+                socketQpc <= networkEvent.NativeTimestampQpc;
 
             _pendingSyns[key] = networkEvent;
 
-            string correlation = socketMatched
-                ? "MATCH_SOCKET"
-                : flowMatched
-                    ? "MATCH_FLOW_ONLY"
-                    : "PENDING_SOCKET";
+            string correlation = socketPrecedesSyn
+                ? "MATCH_SOCKET_PRE_SYN"
+                : socketMatched
+                    ? "MATCH_SOCKET_ORDER_UNCERTAIN"
+                    : flowMatched
+                        ? "MATCH_FLOW_ONLY"
+                        : "PENDING_SOCKET";
 
             Console.WriteLine(
                 $"{networkEvent.CapturedAtUtc:O} {correlation} " +
@@ -177,7 +196,15 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
     {
         DateTimeOffset cutoff = now - EntryLifetime;
 
-        RemoveExpired(_socketConnections, cutoff);
+        foreach (KeyValuePair<TcpFlowKey, DateTimeOffset> item in _socketConnections.ToArray())
+        {
+            if (item.Value < cutoff)
+            {
+                _socketConnections.Remove(item.Key);
+                _socketConnectionQpc.Remove(item.Key);
+            }
+        }
+
         RemoveExpired(_flowConnections, cutoff);
 
         foreach (KeyValuePair<TcpFlowKey, WinDivertNetworkEvent> item in _pendingSyns.ToArray())

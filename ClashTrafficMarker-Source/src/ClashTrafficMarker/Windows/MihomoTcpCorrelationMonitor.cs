@@ -1,0 +1,249 @@
+using System.Net;
+
+namespace ClashTrafficMarker.Windows;
+
+public sealed class MihomoTcpCorrelationMonitor : IDisposable
+{
+    private static readonly TimeSpan EntryLifetime = TimeSpan.FromMinutes(2);
+    private const int MaxEntries = 8192;
+
+    private readonly uint _processId;
+    private readonly WinDivertSocketMonitor _socketMonitor;
+    private readonly WinDivertFlowMonitor _flowMonitor;
+    private readonly WinDivertNetworkMonitor _networkMonitor;
+    private readonly object _gate = new();
+    private readonly Dictionary<TcpFlowKey, DateTimeOffset> _socketConnections = new();
+    private readonly Dictionary<TcpFlowKey, DateTimeOffset> _flowConnections = new();
+    private readonly Dictionary<TcpFlowKey, WinDivertNetworkEvent> _pendingSyns = new();
+    private int _disposed;
+
+    public MihomoTcpCorrelationMonitor(uint processId)
+    {
+        if (processId == 0)
+            throw new ArgumentOutOfRangeException(nameof(processId));
+
+        _processId = processId;
+        _socketMonitor = new WinDivertSocketMonitor(processId);
+        _flowMonitor = new WinDivertFlowMonitor(processId);
+
+        try
+        {
+            _networkMonitor = new WinDivertNetworkMonitor();
+        }
+        catch
+        {
+            _flowMonitor.Dispose();
+            _socketMonitor.Dispose();
+            throw;
+        }
+    }
+
+    public async Task RunAsync(CancellationToken cancellationToken = default)
+    {
+        if (Volatile.Read(ref _disposed) != 0)
+            throw new ObjectDisposedException(nameof(MihomoTcpCorrelationMonitor));
+
+        Task socketTask = _socketMonitor.RunAsync(HandleSocketEvent, cancellationToken);
+        Task flowTask = _flowMonitor.RunAsync(HandleFlowEvent, cancellationToken);
+        Task networkTask = _networkMonitor.RunAsync(HandleNetworkEvent, cancellationToken);
+
+        await Task.WhenAll(socketTask, flowTask, networkTask).ConfigureAwait(false);
+    }
+
+    private void HandleSocketEvent(WinDivertSocketEvent socketEvent)
+    {
+        if (socketEvent.Protocol != 6)
+            return;
+
+        TcpFlowKey key = new(
+            socketEvent.LocalAddress,
+            socketEvent.LocalPort,
+            socketEvent.RemoteAddress,
+            socketEvent.RemotePort);
+
+        lock (_gate)
+        {
+            PruneExpiredEntries(socketEvent.CapturedAtUtc);
+
+            if (socketEvent.EventType == "CONNECT")
+            {
+                _socketConnections[key] = socketEvent.CapturedAtUtc;
+
+                if (_pendingSyns.TryGetValue(key, out WinDivertNetworkEvent? pending))
+                {
+                    Console.WriteLine(
+                        $"{socketEvent.CapturedAtUtc:O} MATCH_LATE_SOCKET " +
+                        $"PID={_processId} {FormatKey(key)} " +
+                        $"SYN={pending.CapturedAtUtc:O} " +
+                        "说明 SOCKET CONNECT 到达时 SYN 已被捕获；不能据此证明可在 SYN 前决策。");
+                }
+                else
+                {
+                    Console.WriteLine(
+                        $"{socketEvent.CapturedAtUtc:O} SOCKET_CONNECT " +
+                        $"PID={_processId} {FormatKey(key)} " +
+                        $"QPC={socketEvent.NativeTimestampQpc}");
+                }
+            }
+            else if (socketEvent.EventType == "CLOSE")
+            {
+                _socketConnections.Remove(key);
+                Console.WriteLine(
+                    $"{socketEvent.CapturedAtUtc:O} SOCKET_CLOSE " +
+                    $"PID={_processId} {FormatKey(key)}");
+            }
+        }
+    }
+
+    private void HandleFlowEvent(WinDivertFlowEvent flowEvent)
+    {
+        if (flowEvent.Protocol != 6)
+            return;
+
+        TcpFlowKey key = new(
+            flowEvent.LocalAddress,
+            flowEvent.LocalPort,
+            flowEvent.RemoteAddress,
+            flowEvent.RemotePort);
+
+        lock (_gate)
+        {
+            PruneExpiredEntries(flowEvent.ObservedAtUtc);
+
+            if (flowEvent.EventType == "ESTABLISHED")
+            {
+                _flowConnections[key] = flowEvent.ObservedAtUtc;
+
+                if (_pendingSyns.TryGetValue(key, out WinDivertNetworkEvent? pending))
+                {
+                    Console.WriteLine(
+                        $"{flowEvent.ObservedAtUtc:O} FLOW_CONFIRM " +
+                        $"PID={flowEvent.ProcessId} {FormatKey(key)} " +
+                        $"SYN={pending.CapturedAtUtc:O} " +
+                        $"FLOW_QPC={flowEvent.NativeTimestampQpc}");
+                }
+            }
+            else if (flowEvent.EventType == "DELETED")
+            {
+                _flowConnections.Remove(key);
+                Console.WriteLine(
+                    $"{flowEvent.ObservedAtUtc:O} FLOW_DELETED " +
+                    $"PID={flowEvent.ProcessId} {FormatKey(key)}");
+            }
+        }
+    }
+
+    private void HandleNetworkEvent(WinDivertNetworkEvent networkEvent)
+    {
+        TcpFlowKey key = new(
+            networkEvent.SourceAddress,
+            networkEvent.SourcePort,
+            networkEvent.DestinationAddress,
+            networkEvent.DestinationPort);
+
+        lock (_gate)
+        {
+            PruneExpiredEntries(networkEvent.CapturedAtUtc);
+
+            bool socketMatched = _socketConnections.ContainsKey(key);
+            bool flowMatched = _flowConnections.ContainsKey(key);
+
+            if (!socketMatched)
+                _pendingSyns[key] = networkEvent;
+
+            string correlation = socketMatched
+                ? "MATCH_SOCKET"
+                : flowMatched
+                    ? "MATCH_FLOW_ONLY"
+                    : "PENDING_SOCKET";
+
+            Console.WriteLine(
+                $"{networkEvent.CapturedAtUtc:O} {correlation} " +
+                $"{FormatKey(key)} " +
+                $"Flags=0x{networkEvent.TcpFlags:X2} " +
+                $"TcpHeaderLength={networkEvent.TcpHeaderLength} " +
+                $"Options={networkEvent.TcpOptionsHex} " +
+                $"NET_QPC={networkEvent.NativeTimestampQpc}");
+
+            if (socketMatched && flowMatched)
+            {
+                Console.WriteLine(
+                    $"{networkEvent.CapturedAtUtc:O} MATCH_CONFIRMED " +
+                    $"PID={_processId} {FormatKey(key)}");
+            }
+        }
+    }
+
+    private void PruneExpiredEntries(DateTimeOffset now)
+    {
+        DateTimeOffset cutoff = now - EntryLifetime;
+
+        RemoveExpired(_socketConnections, cutoff);
+        RemoveExpired(_flowConnections, cutoff);
+
+        foreach (KeyValuePair<TcpFlowKey, WinDivertNetworkEvent> item in _pendingSyns.ToArray())
+        {
+            if (item.Value.CapturedAtUtc < cutoff)
+                _pendingSyns.Remove(item.Key);
+        }
+
+        TrimOldest(_socketConnections);
+        TrimOldest(_flowConnections);
+
+        if (_pendingSyns.Count > MaxEntries)
+        {
+            foreach (KeyValuePair<TcpFlowKey, WinDivertNetworkEvent> item in
+                _pendingSyns.OrderBy(pair => pair.Value.CapturedAtUtc)
+                    .Take(_pendingSyns.Count - MaxEntries).ToArray())
+            {
+                _pendingSyns.Remove(item.Key);
+            }
+        }
+    }
+
+    private static void RemoveExpired(
+        Dictionary<TcpFlowKey, DateTimeOffset> entries,
+        DateTimeOffset cutoff)
+    {
+        foreach (KeyValuePair<TcpFlowKey, DateTimeOffset> item in entries.ToArray())
+        {
+            if (item.Value < cutoff)
+                entries.Remove(item.Key);
+        }
+    }
+
+    private static void TrimOldest(Dictionary<TcpFlowKey, DateTimeOffset> entries)
+    {
+        if (entries.Count <= MaxEntries)
+            return;
+
+        foreach (KeyValuePair<TcpFlowKey, DateTimeOffset> item in
+            entries.OrderBy(pair => pair.Value)
+                .Take(entries.Count - MaxEntries).ToArray())
+        {
+            entries.Remove(item.Key);
+        }
+    }
+
+    private static string FormatKey(TcpFlowKey key)
+    {
+        return $"{key.LocalAddress}:{key.LocalPort} -> " +
+            $"{key.RemoteAddress}:{key.RemotePort} TCP";
+    }
+
+    public void Dispose()
+    {
+        if (Interlocked.Exchange(ref _disposed, 1) != 0)
+            return;
+
+        _networkMonitor.Dispose();
+        _flowMonitor.Dispose();
+        _socketMonitor.Dispose();
+    }
+
+    private readonly record struct TcpFlowKey(
+        IPAddress LocalAddress,
+        int LocalPort,
+        IPAddress RemoteAddress,
+        int RemotePort);
+}

@@ -17,6 +17,9 @@ internal static class Program
             if (HasFlag(args, "--flow-monitor"))
                 return await RunFlowMonitorModeAsync(args);
 
+            if (HasFlag(args, "--network-monitor"))
+                return await RunNetworkMonitorModeAsync();
+
             if (HasFlag(args, "--socket-monitor"))
                 return await RunSocketMonitorModeAsync(args);
 
@@ -149,6 +152,45 @@ internal static class Program
         return 0;
     }
 
+
+    private static async Task<int> RunNetworkMonitorModeAsync()
+    {
+        using CancellationTokenSource cts = new();
+
+        ConsoleCancelEventHandler cancelHandler = (_, eventArgs) =>
+        {
+            eventArgs.Cancel = true;
+            cts.Cancel();
+        };
+
+        Console.CancelKeyPress += cancelHandler;
+
+        try
+        {
+            using WinDivertNetworkMonitor monitor = new();
+
+            Console.WriteLine("开始被动监听出站 IPv4 TCP 初始 SYN。");
+            Console.WriteLine("仅捕获，不阻断、不修改、不注入报文。");
+            Console.WriteLine("按 Ctrl+C 退出。");
+
+            await monitor.RunAsync(networkEvent =>
+            {
+                Console.WriteLine(
+                    $"{networkEvent.CapturedAtUtc:O} " +
+                    $"{networkEvent.SourceAddress}:{networkEvent.SourcePort} -> " +
+                    $"{networkEvent.DestinationAddress}:{networkEvent.DestinationPort} " +
+                    $"Flags=0x{networkEvent.TcpFlags:X2} " +
+                    $"TcpHeaderLength={networkEvent.TcpHeaderLength} " +
+                    $"Options={networkEvent.TcpOptionsHex}");
+            }, cts.Token);
+        }
+        finally
+        {
+            Console.CancelKeyPress -= cancelHandler;
+        }
+
+        return 0;
+    }
 
     private static async Task<int> RunFlowMonitorModeAsync(string[] args)
     {

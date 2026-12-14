@@ -142,8 +142,8 @@ public sealed class WinDivertSocketMonitor : IDisposable
         Marshal.Copy(IntPtr.Add(address, socketOffset + 20), localBytes, 0, 16);
         Marshal.Copy(IntPtr.Add(address, socketOffset + 36), remoteBytes, 0, 16);
 
-        int localPort = ReadNetworkPort(address, socketOffset + 52);
-        int remotePort = ReadNetworkPort(address, socketOffset + 54);
+        int localPort = ReadHostPort(address, socketOffset + 52);
+        int remotePort = ReadHostPort(address, socketOffset + 54);
         byte protocol = Marshal.ReadByte(address, socketOffset + 56);
 
         return new WinDivertSocketEvent

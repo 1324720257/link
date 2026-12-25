@@ -18,10 +18,10 @@ internal static class Program
                 return await RunFlowMonitorModeAsync(args);
 
             if (HasFlag(args, "--marker-preview"))
-                return await RunNetworkMonitorModeAsync(markerPreview: true);
+                return await RunNetworkMonitorModeAsync(args, markerPreview: true);
 
             if (HasFlag(args, "--network-monitor"))
-                return await RunNetworkMonitorModeAsync();
+                return await RunNetworkMonitorModeAsync(args);
 
             if (HasFlag(args, "--correlation-monitor"))
                 return await RunCorrelationMonitorModeAsync(args);
@@ -195,8 +195,30 @@ internal static class Program
         return 0;
     }
 
-    private static async Task<int> RunNetworkMonitorModeAsync(bool markerPreview = false)
+    private static async Task<int> RunNetworkMonitorModeAsync(
+        string[] args, bool markerPreview = false)
     {
+        uint mihomoProcessId = 0;
+
+        if (markerPreview)
+        {
+            IReadOnlyList<WindowsTcpConnection> initialSockets =
+                WindowsTcpConnectionTable.GetConnections();
+
+            string controller = GetOption(args, "--controller") ??
+                "http://127.0.0.1:9097";
+
+            mihomoProcessId = ResolveMihomoProcessId(
+                controller,
+                initialSockets,
+                GetOption(args, "--mihomo-pid"));
+
+            Console.WriteLine(
+                $"动态目标识别已启用：仅处理 PID={mihomoProcessId} 拥有的 TCP 连接。");
+            Console.WriteLine(
+                "捕获范围为出站 IPv4 TCP SYN / 目标端口 8200；目标 IP 不再硬编码。");
+        }
+
         using CancellationTokenSource cts = new();
 
         ConsoleCancelEventHandler cancelHandler = (_, eventArgs) =>
@@ -221,6 +243,9 @@ internal static class Program
             {
                 if (markerPreview)
                 {
+                    if (!IsMihomoOwnedSocket(networkEvent, mihomoProcessId))
+                        return;
+
                     TcpSynMarkResult status = TcpSynMarker.TryMark(
                         networkEvent.PacketBytes,
                         out byte[] markedPacket);
@@ -253,6 +278,34 @@ internal static class Program
         }
 
         return 0;
+    }
+
+    private static bool IsMihomoOwnedSocket(
+        WinDivertNetworkEvent networkEvent,
+        uint mihomoProcessId)
+    {
+        IReadOnlyList<WindowsTcpConnection> sockets =
+            WindowsTcpConnectionTable.GetConnections();
+
+        return sockets.Any(socket =>
+            socket.ProcessId == mihomoProcessId &&
+            (socket.State == 3 || socket.State == 5 || socket.State == 8) &&
+            socket.LocalPort == networkEvent.SourcePort &&
+            socket.RemotePort == networkEvent.DestinationPort &&
+            AddressEquals(socket.RemoteAddress, networkEvent.DestinationAddress) &&
+            (IsWildcardAddress(socket.LocalAddress) ||
+             AddressEquals(socket.LocalAddress, networkEvent.SourceAddress)));
+    }
+
+    private static bool AddressEquals(IPAddress left, IPAddress right)
+    {
+        if (left.IsIPv4MappedToIPv6)
+            left = left.MapToIPv4();
+
+        if (right.IsIPv4MappedToIPv6)
+            right = right.MapToIPv4();
+
+        return left.Equals(right);
     }
 
     private static string GetTcpOptionsHex(byte[] packet)

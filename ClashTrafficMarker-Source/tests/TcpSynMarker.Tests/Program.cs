@@ -22,6 +22,7 @@ internal static class Program
         Run("rejects a full TCP option area", TestOptionsFull);
         Run("rejects an invalid IP total length", TestInvalidIpLength);
         Run("drops bytes beyond the IPv4 total length", TestTrailingBytes);
+        Run("randomized valid SYN packets preserve options and payload", TestRandomizedValidPackets);
 
         Console.WriteLine();
         Console.WriteLine($"RESULT: passed={_passed}, failed={_failed}");
@@ -40,6 +41,53 @@ internal static class Program
         {
             _failed++;
             Console.WriteLine($"FAIL {name}: {ex.Message}");
+        }
+    }
+
+    private static void TestRandomizedValidPackets()
+    {
+        Random random = new(0x4D48);
+
+        for (int iteration = 0; iteration < 512; iteration++)
+        {
+            int optionUnits = random.Next(0, 10);
+            byte[] options = new byte[optionUnits * 4];
+
+            for (int unit = 0; unit < optionUnits; unit++)
+            {
+                int offset = unit * 4;
+                if (random.Next(2) == 0)
+                {
+                    options[offset] = 1;
+                    options[offset + 1] = 1;
+                    options[offset + 2] = 1;
+                    options[offset + 3] = 1;
+                }
+                else
+                {
+                    options[offset] = 2;
+                    options[offset + 1] = 4;
+                    options[offset + 2] = (byte)random.Next(256);
+                    options[offset + 3] = (byte)random.Next(256);
+                }
+            }
+
+            byte[] payload = new byte[random.Next(0, 2049)];
+            random.NextBytes(payload);
+            byte[] packet = BuildPacket(options: options, payload: payload);
+
+            TcpSynMarkResult status = TcpSynMarker.TryMark(
+                packet,
+                out byte[] marked);
+
+            Equal(TcpSynMarkResult.Marked, status);
+            Equal(packet.Length + 4, marked.Length);
+            SequenceEqual(options, marked.AsSpan(40, options.Length).ToArray());
+            SequenceEqual(payload, marked.AsSpan(40 + options.Length + 4).ToArray());
+            Equal((byte)253, marked[40 + options.Length]);
+            Equal((byte)4, marked[41 + options.Length]);
+            Equal((ushort)0x4D48, ReadU16(marked, 42 + options.Length));
+            ValidateChecksums(marked);
         }
     }
 

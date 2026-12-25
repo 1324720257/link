@@ -236,7 +236,7 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
                 _pendingSyns.Remove(item.Key);
         }
 
-        TrimOldest(_socketConnections);
+        TrimOldestSocketConnections();
         TrimOldest(_flowConnections);
 
         if (_pendingSyns.Count > MaxEntries)
@@ -247,6 +247,20 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
             {
                 _pendingSyns.Remove(item.Key);
             }
+        }
+    }
+
+    private void TrimOldestSocketConnections()
+    {
+        if (_socketConnections.Count <= MaxEntries)
+            return;
+
+        foreach (KeyValuePair<TcpFlowKey, DateTimeOffset> item in
+            _socketConnections.OrderBy(pair => pair.Value)
+                .Take(_socketConnections.Count - MaxEntries).ToArray())
+        {
+            _socketConnections.Remove(item.Key);
+            _socketConnectionQpc.Remove(item.Key);
         }
     }
 

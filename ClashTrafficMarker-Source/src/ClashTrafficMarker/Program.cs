@@ -17,6 +17,9 @@ internal static class Program
             if (HasFlag(args, "--flow-monitor"))
                 return await RunFlowMonitorModeAsync(args);
 
+            if (HasFlag(args, "--marker-preview"))
+                return await RunNetworkMonitorModeAsync(markerPreview: true);
+
             if (HasFlag(args, "--network-monitor"))
                 return await RunNetworkMonitorModeAsync();
 
@@ -192,7 +195,7 @@ internal static class Program
         return 0;
     }
 
-    private static async Task<int> RunNetworkMonitorModeAsync()
+    private static async Task<int> RunNetworkMonitorModeAsync(bool markerPreview = false)
     {
         using CancellationTokenSource cts = new();
 
@@ -208,19 +211,40 @@ internal static class Program
         {
             using WinDivertNetworkMonitor monitor = new();
 
-            Console.WriteLine("开始被动监听出站 IPv4 TCP 初始 SYN。");
-            Console.WriteLine("仅捕获，不阻断、不修改、不注入报文。");
+            Console.WriteLine(markerPreview
+                ? "开始被动 SYN 标记预览；只修改内存副本，不阻断、不注入报文。"
+                : "开始被动监听出站 IPv4 TCP 初始 SYN。");
+            Console.WriteLine("原始网络报文不会被修改；按 Ctrl+C 退出。");
             Console.WriteLine("按 Ctrl+C 退出。");
 
             await monitor.RunAsync(networkEvent =>
             {
-                Console.WriteLine(
-                    $"{networkEvent.CapturedAtUtc:O} " +
-                    $"{networkEvent.SourceAddress}:{networkEvent.SourcePort} -> " +
-                    $"{networkEvent.DestinationAddress}:{networkEvent.DestinationPort} " +
-                    $"Flags=0x{networkEvent.TcpFlags:X2} " +
-                    $"TcpHeaderLength={networkEvent.TcpHeaderLength} " +
-                    $"Options={networkEvent.TcpOptionsHex}");
+                if (markerPreview)
+                {
+                    TcpSynMarkResult status = TcpSynMarker.TryMark(
+                        networkEvent.PacketBytes,
+                        out byte[] markedPacket);
+
+                    Console.WriteLine(
+                        $"{networkEvent.CapturedAtUtc:O} " +
+                        $"{networkEvent.SourceAddress}:{networkEvent.SourcePort} -> " +
+                        $"{networkEvent.DestinationAddress}:{networkEvent.DestinationPort} " +
+                        $"Flags=0x{networkEvent.TcpFlags:X2} " +
+                        $"Marker={status} " +
+                        $"Length={networkEvent.PacketBytes.Length}->{markedPacket.Length} " +
+                        $"OptionsBefore={networkEvent.TcpOptionsHex} " +
+                        $"OptionsAfter={GetTcpOptionsHex(markedPacket)}");
+                }
+                else
+                {
+                    Console.WriteLine(
+                        $"{networkEvent.CapturedAtUtc:O} " +
+                        $"{networkEvent.SourceAddress}:{networkEvent.SourcePort} -> " +
+                        $"{networkEvent.DestinationAddress}:{networkEvent.DestinationPort} " +
+                        $"Flags=0x{networkEvent.TcpFlags:X2} " +
+                        $"TcpHeaderLength={networkEvent.TcpHeaderLength} " +
+                        $"Options={networkEvent.TcpOptionsHex}");
+                }
             }, cts.Token);
         }
         finally
@@ -229,6 +253,30 @@ internal static class Program
         }
 
         return 0;
+    }
+
+    private static string GetTcpOptionsHex(byte[] packet)
+    {
+        if (packet.Length < 20 || (packet[0] >> 4) != 4)
+            return "";
+
+        int ipHeaderLength = (packet[0] & 0x0F) * 4;
+        if (ipHeaderLength < 20 || packet.Length < ipHeaderLength + 20)
+            return "";
+
+        int tcpHeaderLength = (packet[ipHeaderLength + 12] >> 4) * 4;
+        if (tcpHeaderLength < 20 ||
+            tcpHeaderLength > 60 ||
+            packet.Length < ipHeaderLength + tcpHeaderLength)
+        {
+            return "";
+        }
+
+        int optionsLength = tcpHeaderLength - 20;
+        return optionsLength == 0
+            ? ""
+            : Convert.ToHexString(
+                packet.AsSpan(ipHeaderLength + 20, optionsLength));
     }
 
     private static async Task<int> RunFlowMonitorModeAsync(string[] args)

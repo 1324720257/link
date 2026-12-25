@@ -18,7 +18,7 @@ internal static class Program
                 return await RunFlowMonitorModeAsync(args);
 
             if (HasFlag(args, "--marker-preview"))
-                return await RunNetworkMonitorModeAsync(args, markerPreview: true);
+                return await RunCorrelationMonitorModeAsync(args, markerPreview: true);
 
             if (HasFlag(args, "--network-monitor"))
                 return await RunNetworkMonitorModeAsync(args);
@@ -159,11 +159,30 @@ internal static class Program
     }
 
 
-    private static async Task<int> RunCorrelationMonitorModeAsync(string[] args)
+    private static async Task<int> RunCorrelationMonitorModeAsync(
+        string[] args, bool markerPreview = false)
     {
+        uint processId;
         string? processIdText = GetOption(args, "--mihomo-pid");
-        if (!uint.TryParse(processIdText, out uint processId) || processId == 0)
+
+        if (!string.IsNullOrWhiteSpace(processIdText))
+        {
+            if (!uint.TryParse(processIdText, out processId) || processId == 0)
+                throw new ArgumentException("--mihomo-pid 必须是有效的正整数 PID。");
+        }
+        else if (markerPreview)
+        {
+            IReadOnlyList<WindowsTcpConnection> sockets =
+                WindowsTcpConnectionTable.GetConnections();
+            processId = ResolveMihomoProcessId(
+                GetOption(args, "--controller") ?? "http://127.0.0.1:9097",
+                sockets,
+                null);
+        }
+        else
+        {
             throw new ArgumentException("--correlation-monitor 必须同时指定有效的 --mihomo-pid。");
+        }
 
         using CancellationTokenSource cts = new();
 
@@ -177,12 +196,17 @@ internal static class Program
 
         try
         {
-            using MihomoTcpCorrelationMonitor monitor = new(processId);
+            using MihomoTcpCorrelationMonitor monitor =
+                new(processId, markerPreview);
 
-            Console.WriteLine($"启动 Mihomo TCP SOCKET/FLOW + NETWORK SYN 关联监控，PID={processId}。");
-            Console.WriteLine("NETWORK 只被动捕获；本模式不阻断、不修改、不注入报文。");
-            Console.WriteLine("MATCH_SOCKET 表示 SYN 到达时已存在对应 SOCKET CONNECT 记录。");
-            Console.WriteLine("MATCH_LATE_SOCKET 表示 SYN 先被捕获，不能证明可在 SYN 前决策。");
+            Console.WriteLine(
+                markerPreview
+                    ? $"启动 Mihomo 动态 SOCKET 关联 + SYN 标记预览，PID={processId}。"
+                    : $"启动 Mihomo TCP SOCKET/FLOW + NETWORK SYN 关联监控，PID={processId}。");
+            Console.WriteLine("NETWORK 捕获所有出站 IPv4 TCP 初始 SYN，不限制目的 IP 或端口。");
+            Console.WriteLine("仅修改内存中的报文副本；不阻断、不注入、不修改真实网络报文。");
+            Console.WriteLine("只有 SOCKET CONNECT 的 QPC 时间确认早于 SYN 时才执行标记预览。");
+            Console.WriteLine("MATCH_LATE_SOCKET / ORDER_UNCERTAIN 不会执行标记。");
             Console.WriteLine("按 Ctrl+C 退出。");
 
             await monitor.RunAsync(cts.Token);

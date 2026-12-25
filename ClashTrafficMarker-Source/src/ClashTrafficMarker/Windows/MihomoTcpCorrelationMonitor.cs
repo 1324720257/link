@@ -84,6 +84,8 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
                     Console.WriteLine(
                         $"{socketEvent.CapturedAtUtc:O} {matchType} " +
                         $"PID={_processId} {FormatKey(key)} " +
+                        $"SOCKET_ENDPOINT={socketEvent.EndpointId} " +
+                        $"SYN_SEQ=0x{pending.TcpSequenceNumber:X8} " +
                         $"SOCKET_QPC={socketEvent.NativeTimestampQpc} " +
                         $"NET_QPC={pending.NativeTimestampQpc}");
                 }
@@ -92,6 +94,7 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
                     Console.WriteLine(
                         $"{socketEvent.CapturedAtUtc:O} SOCKET_CONNECT " +
                         $"PID={_processId} {FormatKey(key)} " +
+                        $"ENDPOINT={socketEvent.EndpointId} " +
                         $"QPC={socketEvent.NativeTimestampQpc}");
                 }
             }
@@ -101,7 +104,8 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
                 _socketConnectionQpc.Remove(key);
                 Console.WriteLine(
                     $"{socketEvent.CapturedAtUtc:O} SOCKET_CLOSE " +
-                    $"PID={_processId} {FormatKey(key)}");
+                    $"PID={_processId} {FormatKey(key)} " +
+                    $"ENDPOINT={socketEvent.EndpointId}");
             }
         }
     }
@@ -131,6 +135,8 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
                         $"{flowEvent.ObservedAtUtc:O} FLOW_CONFIRM " +
                         $"PID={flowEvent.ProcessId} {FormatKey(key)} " +
                         $"SYN={pending.CapturedAtUtc:O} " +
+                        $"SYN_SEQ=0x{pending.TcpSequenceNumber:X8} " +
+                        $"FLOW_ENDPOINT={flowEvent.EndpointId} " +
                         $"FLOW_QPC={flowEvent.NativeTimestampQpc}");
                 }
             }
@@ -139,7 +145,8 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
                 _flowConnections.Remove(key);
                 Console.WriteLine(
                     $"{flowEvent.ObservedAtUtc:O} FLOW_DELETED " +
-                    $"PID={flowEvent.ProcessId} {FormatKey(key)}");
+                    $"PID={flowEvent.ProcessId} {FormatKey(key)} " +
+                    $"ENDPOINT={flowEvent.EndpointId}");
             }
         }
     }
@@ -181,6 +188,7 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
                 $"Flags=0x{networkEvent.TcpFlags:X2} " +
                 $"TcpHeaderLength={networkEvent.TcpHeaderLength} " +
                 $"Options={networkEvent.TcpOptionsHex} " +
+                $"SYN_SEQ=0x{networkEvent.TcpSequenceNumber:X8} " +
                 $"NET_QPC={networkEvent.NativeTimestampQpc}");
 
             if (socketMatched && flowMatched)

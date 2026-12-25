@@ -69,7 +69,7 @@ public static class TcpSynMarker
             packet.AsSpan(6, 2));
 
         // Reject both non-initial fragments and packets with MF set.
-        if ((fragmentField & 0x3FFF) != 0)
+        if ((fragmentField & 0xBFFF) != 0)
             return TcpSynMarkResult.Fragmented;
 
         int tcpOffset = ipHeaderLength;
@@ -148,7 +148,7 @@ public static class TcpSynMarker
         int absoluteInsertOffset =
             tcpOffset + 20 + insertOffsetInOptions;
 
-        byte[] result = new byte[packet.Length + ExperimentalOptionLength];
+        byte[] result = new byte[ipTotalLength + ExperimentalOptionLength];
 
         packet.AsSpan(0, absoluteInsertOffset).CopyTo(result);
         result[absoluteInsertOffset] = ExperimentalOptionKind;
@@ -156,7 +156,7 @@ public static class TcpSynMarker
         BinaryPrimitives.WriteUInt16BigEndian(
             result.AsSpan(absoluteInsertOffset + 2, 2),
             ExperimentalId);
-        packet.AsSpan(absoluteInsertOffset).CopyTo(
+        packet.AsSpan(absoluteInsertOffset, ipTotalLength - absoluteInsertOffset).CopyTo(
             result.AsSpan(absoluteInsertOffset + ExperimentalOptionLength));
 
         int newIpTotalLength = ipTotalLength + ExperimentalOptionLength;

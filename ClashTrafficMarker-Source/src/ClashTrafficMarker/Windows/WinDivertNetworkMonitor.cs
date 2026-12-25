@@ -29,9 +29,10 @@ public sealed class WinDivertNetworkMonitor : IDisposable
 
     public WinDivertNetworkMonitor()
     {
-        // Capture only outbound initial TCP SYN packets to the configured proxy endpoint.
+        // Capture outbound IPv4 initial TCP SYN packets to proxy port 8200.
+        // The caller performs a live PID/socket ownership check before processing each event.
         const string filter =
-            "outbound and ip and tcp and ip.DstAddr == 58.247.187.63 and tcp.DstPort == 8200 and tcp.Syn and !tcp.Ack";
+            "outbound and ip and tcp and tcp.DstPort == 8200 and tcp.Syn and !tcp.Ack";
 
         _handle = WinDivertNative.Open(
             filter,

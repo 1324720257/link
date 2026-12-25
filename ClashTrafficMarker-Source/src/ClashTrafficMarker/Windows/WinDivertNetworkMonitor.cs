@@ -16,6 +16,7 @@ public sealed class WinDivertNetworkEvent
     public uint TcpSequenceNumber { get; init; }
     public int TcpHeaderLength { get; init; }
     public string TcpOptionsHex { get; init; } = "";
+    public byte[] PacketBytes { get; init; } = Array.Empty<byte>();
 }
 
 public sealed class WinDivertNetworkMonitor : IDisposable
@@ -244,7 +245,8 @@ public sealed class WinDivertNetworkMonitor : IDisposable
             TcpSequenceNumber = BinaryPrimitives.ReadUInt32BigEndian(
                 packet.AsSpan(tcpOffset + 4, 4)),
             TcpHeaderLength = tcpHeaderLength,
-            TcpOptionsHex = optionsHex
+            TcpOptionsHex = optionsHex,
+            PacketBytes = packet.ToArray()
         };
 
         return true;

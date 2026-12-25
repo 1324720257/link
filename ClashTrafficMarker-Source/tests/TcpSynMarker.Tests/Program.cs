@@ -49,7 +49,7 @@ internal static class Program
         TcpSynMarkResult status = TcpSynMarker.TryMark(packet, out byte[] marked);
         Equal(TcpSynMarkResult.Marked, status);
         Equal(44, marked.Length);
-        Equal(44, ReadU16(marked, 2));
+        Equal(44, (int)ReadU16(marked, 2));
         Equal(6, marked[32] >> 4);
         Equal((byte)253, marked[40]);
         Equal((byte)4, marked[41]);

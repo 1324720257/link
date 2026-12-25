@@ -28,9 +28,9 @@ public sealed class WinDivertNetworkMonitor : IDisposable
 
     public WinDivertNetworkMonitor()
     {
-        // Diagnostic mode: capture all outbound IPv4 TCP packets, then classify
-        // valid TCP packets and initial SYNs in user mode.
-        const string filter = "outbound and ip and tcp";
+        // Capture only outbound initial TCP SYN packets to the configured proxy endpoint.
+        const string filter =
+            "outbound and ip and tcp and ip.DstAddr == 58.247.187.63 and tcp.DstPort == 8200 and tcp.Syn and !tcp.Ack";
 
         _handle = WinDivertNative.Open(
             filter,

@@ -23,6 +23,7 @@ internal static class Program
         Run("rejects an invalid IP total length", TestInvalidIpLength);
         Run("drops bytes beyond the IPv4 total length", TestTrailingBytes);
         Run("randomized valid SYN packets preserve options and payload", TestRandomizedValidPackets);
+        Run("randomized malformed packets never throw or mutate input", TestRandomizedMalformedPackets);
 
         Console.WriteLine();
         Console.WriteLine($"RESULT: passed={_passed}, failed={_failed}");
@@ -41,6 +42,27 @@ internal static class Program
         {
             _failed++;
             Console.WriteLine($"FAIL {name}: {ex.Message}");
+        }
+    }
+
+    private static void TestRandomizedMalformedPackets()
+    {
+        Random random = new(0xBAD5EED);
+
+        for (int iteration = 0; iteration < 10000; iteration++)
+        {
+            int length = random.Next(0, 257);
+            byte[] packet = new byte[length];
+            random.NextBytes(packet);
+
+            TcpSynMarkResult status = TcpSynMarker.TryMark(
+                packet,
+                out byte[] marked);
+
+            if (status != TcpSynMarkResult.Marked)
+                Same(packet, marked);
+            else
+                ValidateChecksums(marked);
         }
     }
 

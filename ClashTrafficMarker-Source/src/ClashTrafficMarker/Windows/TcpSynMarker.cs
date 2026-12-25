@@ -89,7 +89,6 @@ public static class TcpSynMarker
 
         int optionsLength = tcpHeaderLength - 20;
         int insertOffsetInOptions = optionsLength;
-        bool foundEndOfOptions = false;
         int optionOffset = 0;
 
         while (optionOffset < optionsLength)
@@ -99,7 +98,6 @@ public static class TcpSynMarker
             if (kind == 0) // End of Option List.
             {
                 insertOffsetInOptions = optionOffset;
-                foundEndOfOptions = true;
                 break;
             }
 
@@ -137,11 +135,6 @@ public static class TcpSynMarker
 
             optionOffset += optionLength;
         }
-
-        // The EOL flag is intentionally retained for clarity: when present,
-        // insertion occurs immediately before EOL; otherwise it occurs at
-        // the end of the parsed option area.
-        _ = foundEndOfOptions;
 
         if (optionsLength + ExperimentalOptionLength > 40 ||
             tcpHeaderLength + ExperimentalOptionLength > 60)

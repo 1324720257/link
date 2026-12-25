@@ -170,6 +170,7 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
             networkEvent.DestinationPort);
         string logMessage;
         string? confirmationMessage = null;
+        bool socketPrecedesSyn = false;
 
         lock (_gate)
         {
@@ -177,7 +178,7 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
 
             bool socketMatched = _socketConnections.ContainsKey(key);
             bool flowMatched = _flowConnections.ContainsKey(key);
-            bool socketPrecedesSyn =
+            socketPrecedesSyn =
                 socketMatched &&
                 _socketConnectionQpc.TryGetValue(key, out long socketQpc) &&
                 socketQpc > 0 &&

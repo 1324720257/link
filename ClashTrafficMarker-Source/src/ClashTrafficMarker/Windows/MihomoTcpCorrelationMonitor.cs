@@ -61,6 +61,7 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
             socketEvent.LocalPort,
             socketEvent.RemoteAddress,
             socketEvent.RemotePort);
+        string? logMessage = null;
 
         lock (_gate)
         {
@@ -81,33 +82,36 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
                         ? "MATCH_SOCKET_PRE_SYN"
                         : "MATCH_LATE_SOCKET";
 
-                    Console.WriteLine(
+                    logMessage =
                         $"{socketEvent.CapturedAtUtc:O} {matchType} " +
                         $"PID={_processId} {FormatKey(key)} " +
                         $"SOCKET_ENDPOINT={socketEvent.EndpointId} " +
                         $"SYN_SEQ=0x{pending.TcpSequenceNumber:X8} " +
                         $"SOCKET_QPC={socketEvent.NativeTimestampQpc} " +
-                        $"NET_QPC={pending.NativeTimestampQpc}");
+                        $"NET_QPC={pending.NativeTimestampQpc}";
                 }
                 else
                 {
-                    Console.WriteLine(
+                    logMessage =
                         $"{socketEvent.CapturedAtUtc:O} SOCKET_CONNECT " +
                         $"PID={_processId} {FormatKey(key)} " +
                         $"ENDPOINT={socketEvent.EndpointId} " +
-                        $"QPC={socketEvent.NativeTimestampQpc}");
+                        $"QPC={socketEvent.NativeTimestampQpc}";
                 }
             }
             else if (socketEvent.EventType == "CLOSE")
             {
                 _socketConnections.Remove(key);
                 _socketConnectionQpc.Remove(key);
-                Console.WriteLine(
+                logMessage =
                     $"{socketEvent.CapturedAtUtc:O} SOCKET_CLOSE " +
                     $"PID={_processId} {FormatKey(key)} " +
-                    $"ENDPOINT={socketEvent.EndpointId}");
+                    $"ENDPOINT={socketEvent.EndpointId}";
             }
         }
+
+        if (logMessage is not null)
+            Console.WriteLine(logMessage);
     }
 
     private void HandleFlowEvent(WinDivertFlowEvent flowEvent)
@@ -120,6 +124,7 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
             flowEvent.LocalPort,
             flowEvent.RemoteAddress,
             flowEvent.RemotePort);
+        string? logMessage = null;
 
         lock (_gate)
         {
@@ -131,24 +136,27 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
 
                 if (_pendingSyns.TryGetValue(key, out WinDivertNetworkEvent? pending))
                 {
-                    Console.WriteLine(
+                    logMessage =
                         $"{flowEvent.ObservedAtUtc:O} FLOW_CONFIRM " +
                         $"PID={flowEvent.ProcessId} {FormatKey(key)} " +
                         $"SYN={pending.CapturedAtUtc:O} " +
                         $"SYN_SEQ=0x{pending.TcpSequenceNumber:X8} " +
                         $"FLOW_ENDPOINT={flowEvent.EndpointId} " +
-                        $"FLOW_QPC={flowEvent.NativeTimestampQpc}");
+                        $"FLOW_QPC={flowEvent.NativeTimestampQpc}";
                 }
             }
             else if (flowEvent.EventType == "DELETED")
             {
                 _flowConnections.Remove(key);
-                Console.WriteLine(
+                logMessage =
                     $"{flowEvent.ObservedAtUtc:O} FLOW_DELETED " +
                     $"PID={flowEvent.ProcessId} {FormatKey(key)} " +
-                    $"ENDPOINT={flowEvent.EndpointId}");
+                    $"ENDPOINT={flowEvent.EndpointId}";
             }
         }
+
+        if (logMessage is not null)
+            Console.WriteLine(logMessage);
     }
 
     private void HandleNetworkEvent(WinDivertNetworkEvent networkEvent)
@@ -158,6 +166,8 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
             networkEvent.SourcePort,
             networkEvent.DestinationAddress,
             networkEvent.DestinationPort);
+        string logMessage;
+        string? confirmationMessage = null;
 
         lock (_gate)
         {
@@ -182,22 +192,27 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
                         ? "MATCH_FLOW_ONLY"
                         : "PENDING_SOCKET";
 
-            Console.WriteLine(
+            logMessage =
                 $"{networkEvent.CapturedAtUtc:O} {correlation} " +
                 $"{FormatKey(key)} " +
                 $"Flags=0x{networkEvent.TcpFlags:X2} " +
                 $"TcpHeaderLength={networkEvent.TcpHeaderLength} " +
                 $"Options={networkEvent.TcpOptionsHex} " +
                 $"SYN_SEQ=0x{networkEvent.TcpSequenceNumber:X8} " +
-                $"NET_QPC={networkEvent.NativeTimestampQpc}");
+                $"NET_QPC={networkEvent.NativeTimestampQpc}";
 
             if (socketMatched && flowMatched)
             {
-                Console.WriteLine(
+                confirmationMessage =
                     $"{networkEvent.CapturedAtUtc:O} MATCH_CONFIRMED " +
-                    $"PID={_processId} {FormatKey(key)}");
+                    $"PID={_processId} {FormatKey(key)}";
             }
         }
+
+        Console.WriteLine(logMessage);
+
+        if (confirmationMessage is not null)
+            Console.WriteLine(confirmationMessage);
     }
 
     private void PruneExpiredEntries(DateTimeOffset now)

@@ -8,6 +8,7 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
     private const int MaxEntries = 8192;
 
     private readonly uint _processId;
+    private readonly bool _markerPreview;
     private readonly WinDivertSocketMonitor _socketMonitor;
     private readonly WinDivertFlowMonitor _flowMonitor;
     private readonly WinDivertNetworkMonitor _networkMonitor;
@@ -18,12 +19,13 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
     private readonly Dictionary<TcpFlowKey, WinDivertNetworkEvent> _pendingSyns = new();
     private int _disposed;
 
-    public MihomoTcpCorrelationMonitor(uint processId)
+    public MihomoTcpCorrelationMonitor(uint processId, bool markerPreview = false)
     {
         if (processId == 0)
             throw new ArgumentOutOfRangeException(nameof(processId));
 
         _processId = processId;
+        _markerPreview = markerPreview;
         _socketMonitor = new WinDivertSocketMonitor(processId);
         _flowMonitor = new WinDivertFlowMonitor(processId);
 
@@ -213,6 +215,27 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
 
         if (confirmationMessage is not null)
             Console.WriteLine(confirmationMessage);
+
+        if (_markerPreview && socketPrecedesSyn)
+        {
+            TcpSynMarkResult markerStatus = TcpSynMarker.TryMark(
+                networkEvent.PacketBytes,
+                out byte[] markedPacket);
+
+            Console.WriteLine(
+                $"{networkEvent.CapturedAtUtc:O} MARKER_PREVIEW " +
+                $"PID={_processId} {FormatKey(key)} " +
+                $"Marker={markerStatus} " +
+                $"Length={networkEvent.PacketBytes.Length}->{markedPacket.Length} " +
+                $"OptionsBefore={networkEvent.TcpOptionsHex} " +
+                $"OptionsAfter={GetTcpOptionsHex(markedPacket)}");
+        }
+        else if (_markerPreview)
+        {
+            Console.WriteLine(
+                $"{networkEvent.CapturedAtUtc:O} MARKER_SKIPPED " +
+                $"{FormatKey(key)} Reason=SOCKET_NOT_CONFIRMED_BEFORE_SYN");
+        }
     }
 
     private void PruneExpiredEntries(DateTimeOffset now)
@@ -292,6 +315,29 @@ public sealed class MihomoTcpCorrelationMonitor : IDisposable
     {
         return $"{key.LocalAddress}:{key.LocalPort} -> " +
             $"{key.RemoteAddress}:{key.RemotePort} TCP";
+    }
+
+    private static string GetTcpOptionsHex(byte[] packet)
+    {
+        if (packet.Length < 20 || (packet[0] >> 4) != 4)
+            return "";
+
+        int ipHeaderLength = (packet[0] & 0x0F) * 4;
+        if (ipHeaderLength < 20 || packet.Length < ipHeaderLength + 20)
+            return "";
+
+        int tcpHeaderLength = (packet[ipHeaderLength + 12] >> 4) * 4;
+        if (tcpHeaderLength < 20 || tcpHeaderLength > 60 ||
+            packet.Length < ipHeaderLength + tcpHeaderLength)
+        {
+            return "";
+        }
+
+        int optionsLength = tcpHeaderLength - 20;
+        return optionsLength == 0
+            ? ""
+            : Convert.ToHexString(
+                packet.AsSpan(ipHeaderLength + 20, optionsLength));
     }
 
     public void Dispose()

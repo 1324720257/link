@@ -13,6 +13,7 @@ public sealed class WinDivertNetworkEvent
     public IPAddress DestinationAddress { get; init; } = IPAddress.None;
     public int DestinationPort { get; init; }
     public byte TcpFlags { get; init; }
+    public uint TcpSequenceNumber { get; init; }
     public int TcpHeaderLength { get; init; }
     public string TcpOptionsHex { get; init; } = "";
 }
@@ -240,6 +241,8 @@ public sealed class WinDivertNetworkMonitor : IDisposable
             DestinationPort = BinaryPrimitives.ReadUInt16BigEndian(
                 packet.AsSpan(tcpOffset + 2, 2)),
             TcpFlags = tcpFlags,
+            TcpSequenceNumber = BinaryPrimitives.ReadUInt32BigEndian(
+                packet.AsSpan(tcpOffset + 4, 4)),
             TcpHeaderLength = tcpHeaderLength,
             TcpOptionsHex = optionsHex
         };

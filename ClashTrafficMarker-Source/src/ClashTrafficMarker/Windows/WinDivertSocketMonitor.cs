@@ -37,7 +37,7 @@ public sealed class WinDivertSocketMonitor : IDisposable
             filter,
             WinDivertNative.LayerSocket,
             0,
-            WinDivertNative.FlagReceiveOnly);
+            WinDivertNative.FlagSniff | WinDivertNative.FlagReceiveOnly);
 
         if (_handle.IsInvalid)
         {

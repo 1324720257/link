@@ -84,7 +84,10 @@ public static class TcpSynMarker
         }
 
         byte tcpFlags = packet[tcpOffset + 13];
-        if ((tcpFlags & 0x02) == 0 || (tcpFlags & 0x10) != 0)
+        // A new connection SYN has SYN set and the other classic control
+        // flags (FIN, RST, PSH, ACK, URG) clear. ECE/CWR remain allowed
+        // for ECN-capable connection establishment.
+        if ((tcpFlags & 0x3F) != 0x02)
             return TcpSynMarkResult.NotInitialSyn;
 
         int optionsLength = tcpHeaderLength - 20;
